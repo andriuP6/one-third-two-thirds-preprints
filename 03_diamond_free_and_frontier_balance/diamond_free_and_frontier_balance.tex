@@ -1,0 +1,645 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Inc}{\operatorname{Inc}}
+\newcommand{\ind}{\mathbf 1}
+
+\title{Balanced pairs in diamond-free incomparability graphs and at their boundaries}
+\author{Andres Aguilera\\
+\small Independent Researcher\\
+\small\href{https://orcid.org/0009-0006-3160-0684}{ORCID 0009-0006-3160-0684}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the \(1/3\)--\(2/3\) balance property for every finite nonchain whose incomparability graph has no induced diamond. The proof uses local comparison bounds in maximal antichains, including an exact count of placements outside the interval between their lower and upper flanks. We also prove balance when the central edges form a matching and at most three unmatched labels distinguish the members of some matched pair, counting the distinguishing labels over the whole poset. A conditional balance bound applies to each width-two component of the order on pairs.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite poset \(P\), write \(e(P)\) for its number of linear extensions and \(\Prob\) for the uniform extension law. Use \(x<_P y\) for the poset relation, \(x\parallel y\) for incomparability and \(x\prec y\) for the order in an extension. A pair is balanced if \(\Prob(x\prec y)\in[1/3,2/3]\). The \(1/3\)--\(2/3\) conjecture asserts that every finite nonchain has a balanced pair. Linial established the assertion at width two~\cite{Linial}. The unrestricted conjecture remains open.
+
+The incomparability graph \(\Inc(P)\) has an edge for each incomparable pair. A \emph{diamond} is the graph \(K_4\) with one edge deleted. Its \emph{central edge} is the edge joining its two vertices of degree three. As an induced subposet, the four labels consist of a two-element chain and two isolated labels. Figure~\ref{fig:diamond} gives both representations.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,115)
+  \put(77,102){\makebox(0,0){Induced subposet}}
+  \put(244,102){\makebox(0,0){Incomparability graph}}
+  \put(77,25){\line(0,1){48}}
+  \put(34,49){\circle*{5}} \put(120,49){\circle*{5}}
+  \put(77,25){\circle*{5}} \put(77,73){\circle*{5}}
+  \put(24,49){\makebox(0,0)[r]{\(a\)}}
+  \put(130,49){\makebox(0,0)[l]{\(b\)}}
+  \put(87,22){\makebox(0,0)[l]{\(c\)}}
+  \put(87,76){\makebox(0,0)[l]{\(d\)}}
+  \put(218,49){\line(1,1){26}} \put(218,49){\line(1,-1){26}}
+  \put(270,49){\line(-1,1){26}} \put(270,49){\line(-1,-1){26}}
+  {\thicklines\put(218,49){\line(1,0){52}}}
+  \put(218,49){\circle*{5}} \put(270,49){\circle*{5}}
+  \put(244,23){\circle*{5}} \put(244,75){\circle*{5}}
+  \put(207,49){\makebox(0,0)[r]{\(a\)}}
+  \put(281,49){\makebox(0,0)[l]{\(b\)}}
+  \put(244,11){\makebox(0,0){\(c\)}}
+  \put(244,87){\makebox(0,0){\(d\)}}
+\end{picture}
+\caption{The induced poset on the left has only the strict relation \(c<_P d\).
+On the right the five edges are its incomparable pairs. The heavy edge \(ab\)
+is shared by the two incomparable triples.}
+\label{fig:diamond}
+\end{figure}
+
+Throughout, if a set of labels has no balanced pair, its strict majorities above \(2/3\) give a total order. A directed triangle would force the three opposite orientations to cover all extensions despite having total probability less than one. This order also agrees with the order of mean ranks on that set, by the pairwise comparison with mean ranks in Aires, Chan, Pak and Panova~\cite[Lemma 2.1]{ACPP}. Write \(h(x)\) for the mean rank.
+
+\section{Antichains with few exterior exceptions}\label{sec:antichains}
+
+\begin{theorem}[Few exterior exceptions]\label{thm:exceptions}
+Let \(K\) be an antichain such that each exterior label that is comparable to some member of \(K\) is incomparable to at most \(r\) members, with \(r\ge1\). If \(|K|\ge6r+1\), there is a balanced pair in \(K\). For \(r=1\), \(|K|\ge5\) suffices.
+\end{theorem}
+\begin{proof}
+Sort the coordinates of a uniform point of the order polytope to obtain a uniform extension. Conditional on the exterior coordinates, the coordinates of \(K\) are independent uniforms on their legal intervals. Let \(A\) be the largest lower endpoint and \(B\) the smallest upper endpoint. A nontrivial endpoint is imposed by a label comparable to at least \(|K|-r\) members of \(K\), in the same direction. If both endpoints are nontrivial, these two member sets intersect, so \(A<B\) almost surely. The same holds with endpoint defaults zero and one.
+
+Every interval contains \([A,B]\), with at most \(r\) intervals extending on each side. Condition also on whether each coordinate is below, inside, or above \([A,B]\). For an order \(u_1,\ldots,u_k\) of \(K\) write \(s_i=1,0,-1\) according as \(u_i\) is below, inside, or above. Let \(b_i\) be the conditional probability of \(u_i\prec u_{i+1}\) minus that of the reverse. If either coordinate lies inside the common interval, \(b_i=s_i-s_{i+1}\). Otherwise \(b_i-(s_i-s_{i+1})\le1\). If the \(t\le2r\) exterior coordinates occur in \(j\) runs, there are \(t-j\) adjacent pairs of exterior coordinates and \(s_1-s_k\le j\), since at least one coordinate lies in the common interval. Therefore \(\sum_i b_i\le t\). In the strict majority order in a putative failure, the expectation of the sum would exceed \((k-1)/3\ge2r\).
+
+For \(r=1\) restrict to five members and weight their adjacent comparisons by \(1,2,2,1\). The weighted difference of the \(s_i\) is \(s_1+s_2-s_4-s_5\le2\). The sole possible positive correction occurs for an adjacent pair of signs \((-1,1)\). In each of its four positions the weighted \(s_i\) difference is then at most zero and the weighted correction at most two. The weighted bias sum is consequently at most two in every conditioning, whereas in the majority order its expectation would exceed two. The sign calculation is included in the verifier.
+\end{proof}
+
+Let \(K=\{k_1,\ldots,k_k\}\) be maximal by inclusion and suppose each exterior label is incomparable with at most one member. Every exterior label is below at least one member or above at least one member, and cannot be both. Write \(L,U\) for these two sides. If \(k\ge3\), then \(L<_P U\), since two exterior labels on opposite sides have a common comparable member of \(K\). Let \(L_i,U_i\) be the labels incomparable to \(k_i\) in the two sides. The \(L_i\) are disjoint filters of \(L\) and the \(U_i\) are disjoint ideals of \(U\). Write \(A_i\) for the expected length of the suffix of \(L\) in \(L_i\), and \(B_i\) for the expected length of the prefix of \(U\) in \(U_i\), in their respective uniform words.
+
+\begin{lemma}[Placements at the two flanks]\label{lem:placements}
+Normalize extension counts by \((k-2)!\,e(L)e(U)\). The weights for all members of \(K\) between \(L,U\), for just \(k_i\) below the last label of \(L\), for just \(k_j\) above the first label of \(U\), and for both placements with \(i\ne j\), are respectively
+\[
+ k(k-1),\qquad (k-1)A_i,\qquad (k-1)B_j,\qquad A_iB_j.
+\]
+The remaining members of \(K\) are uniformly ordered. Moreover,
+\[
+ \sum_i\frac{A_i}{1+A_i}\le1,\qquad
+ \sum_i\frac{B_i}{1+B_i}\le1.
+\]
+\end{lemma}
+\begin{proof}
+Fix words of \(L,U\). The eligible placements before the last lower label and after the first upper label are exactly the slots counted by the suffix and prefix lengths. Only one member of \(K\) can be placed on each side, since the last lower or first upper label is incomparable to at most one member. Each choice of placements has factorially many orders of the remaining members. Summing over the independent exterior words gives the weights.
+
+Adding a maximal label above \(L\setminus L_i\) and incomparable with \(L_i\) counts the tail of the suffix length, up to \(e(L)\), by the rank of the new label. Hence that tail is log-concave by Stanley~\cite{Stanley1981}. If its first positive-index value is \(f_i\), its mean is at most \(f_i/(1-f_i)\) for \(f_i<1\). Thus \(A_i/(1+A_i)\le f_i\) also for \(f_i=1\). Sum over the disjoint possibilities for the last label of \(L\). The other inequality follows by duality.
+\end{proof}
+
+\begin{theorem}[Maximal antichains of size at least four]\label{thm:four}
+Under the hypotheses of Lemma~\ref{lem:placements}, if \(k\ge4\), there is a balanced pair in \(K\).
+\end{theorem}
+\begin{proof}
+Choose distinct \(i,j\) apart from one maximizer of \(A\) and one of \(B\). Both chosen \(A\)'s and both \(B\)'s are at most one by Lemma~\ref{lem:placements}. To bound the bias toward \(k_i\prec k_j\), discard the placements with \(k_j\) in the lower flank or \(k_i\) in the upper, since they force the reverse orientation. Write \(x=A_i\), \(y=B_j\), \(u=\sum_{\ell\notin\{i,j\}}A_\ell\ge x\), \(v=\sum_{\ell\notin\{i,j\}}B_\ell\ge y\), and \(s=k-1\). The weight \(F\) of placements forcing the orientation and the weight \(N\) with a fair orientation satisfy
+\[
+ F=s(x+y)+xv+yu+xy,\qquad N\ge ks+s(u+v).
+\]
+Consequently
+\[
+ N-2F\ge ks-2s(x+y)-2xy+(s-2y)u+(s-2x)v
+ \ge ks-s(x+y)-6xy\ge (k-2)(k-1)-6\ge0.
+\]
+The bias is at most \(F/(F+N)\le1/3\). Reverse the pair for the other bound.
+\end{proof}
+
+\section{The diamond-free case}\label{sec:diamond-free}
+
+For the setting of Lemma~\ref{lem:placements} with \(k=3\), let \(Z\) be the total weight, and \(A=\sum A_i,B=\sum B_i\). Put \(\lambda_i=\Prob(k_i\prec v\text{ for some }v\in L)\) and \(\upsilon_i=\Prob(v\prec k_i\text{ for some }v\in U)\). The weights give
+\begin{align}
+ \lambda_i&=A_i(2+B-B_i)/Z,\quad \upsilon_i=B_i(2+A-A_i)/Z,\label{eq:flanks}\\
+ D_{ij}&:=2\Prob(k_i\prec k_j)-1
+   =\lambda_i-\lambda_j+\upsilon_j-\upsilon_i+(A_jB_i-A_iB_j)/Z .\label{eq:bias}
+\end{align}
+The correction accounts for the two members occupying opposite exterior slots.
+
+\begin{lemma}[The flanks of an extreme triangle]\label{lem:triangle}
+Suppose \(K=\{k_1,k_2,k_3\}\) is a maximal antichain with the exterior condition of Lemma~\ref{lem:placements}. Assume that no pair incident to \(K\) is balanced, and number \(K\) in its majority order. Then \(\lambda_1>1/3\) or \(\upsilon_3>1/3\), and the corresponding flank \(L_1\) or \(U_3\) has incomparable labels.
+
+If \(K\) minimizes the largest mean rank among all incomparable triples, there exist \(v_1,v_2,u\notin K\) such that
+\[
+ v_1\parallel v_2,\qquad k_1,k_2<_P v_1,v_2,\qquad k_1,k_3<_P u,
+ \qquad v_1,v_2\parallel k_3,u .
+\]
+Thus \(\{v_1,v_2,k_3,u\}\) gives a diamond with central edge \(v_1v_2\).
+\end{lemma}
+\begin{proof}
+All \(D_{12},D_{23},D_{13}>1/3\). If \(A_1\le A_3\), subtracting \(\upsilon_3-\upsilon_1\) from \(D_{13}\) in \eqref{eq:bias} gives \((A_1-A_3)(2+B-B_1-B_3)/Z\le0\), so \(\upsilon_3>1/3\). If \(B_3\le B_1\), the dual calculation gives \(\lambda_1>1/3\). In the remaining case the corrections in \(D_{12}+D_{23}\) have sum
+\([A_2(B_1-B_3)+B_2(A_3-A_1)]/Z\le0\). Thus \(\lambda_1+\upsilon_3>2/3\).
+
+For a nonempty lower flank \(L_i\) that is a chain \(u_1<_P\cdots<_P u_m\), one has \(\lambda_i=\Prob(k_i\prec u_m)\). If \(k_i\prec u_1\), the labels are consecutive: all other lower labels outside \(L_i\) must precede \(k_i\), while all other members of \(K\) and labels in \(U\) follow \(u_1\). A swap bounds \(\Prob(k_i\prec u_1)\le1/2\). If \(\lambda_i>1/3\) in the absence of a balanced pair incident to \(k_i\), some consecutive probabilities jump from below \(1/3\) to above \(2/3\). The event \(u_j\prec k_i\prec u_{j+1}\) then has mass above \(1/3\), and swapping the adjacent \(k_i,u_{j+1}\) injects it into an event of mass less than \(1/3\). The dual argument applies above, and an empty flank has zero mass.
+
+For the last statement, two incomparable elements of \(L_1\) would give a triple with \(k_1\) of smaller maximum mean rank, since both lie below \(k_2,k_3\). Hence \(\lambda_1\le1/3\) and \(\upsilon_3>1/3\). Choose incomparable \(v_1,v_2\) in \(U_3\). If \(U_2\) were empty, \(B_2=0\) in \eqref{eq:bias} would give \(D_{12}\le\lambda_1-\lambda_2\), impossible. Choose \(u\in U_2\). If \(u<_P v_i\) then \(k_3<_P v_i\); if \(v_i<_P u\) then \(k_2<_P u\). Both are forbidden, establishing the diamond.
+\end{proof}
+
+\begin{theorem}[Diamond-free balance]\label{thm:diamond-free}
+Every finite nonchain whose incomparability graph has no induced diamond has a balanced pair.
+\end{theorem}
+\begin{proof}
+Linial's theorem~\cite{Linial} covers width two. If the width is at least four, take a maximum antichain \(K\). An exterior with two incomparable members of \(K\) and a comparable member would give an induced diamond on those four vertices. Thus Theorem~\ref{thm:four} applies. If the width is three, every incomparable triple is maximal and has the required exterior condition by the same diamond argument. Choose one minimizing the largest mean rank. Lemma~\ref{lem:triangle} gives a balanced pair incident to this triple, because otherwise it produces a diamond.
+\end{proof}
+
+\begin{corollary}\label{cor:forbidden}
+A poset with no induced disjoint union of a two-element chain and an antichain of size \(r+1\) has a balanced pair in each antichain of size at least \(6r+1\). For \(r=1\) this also holds in each maximal antichain of size at least four.
+\end{corollary}
+\begin{proof}
+An exterior label comparable to one member and incomparable to \(r+1\) would realize the forbidden order. Apply Theorem~\ref{thm:exceptions} or \ref{thm:four}.
+\end{proof}
+
+
+\section{Disjoint groups of exterior exceptions}\label{sec:groups}
+
+For a maximal antichain \(K\), let \(H_K\) join two members if an exterior label is incomparable with both. Each such edge is the central edge of a diamond formed by the two members, the exterior label and a member of \(K\) comparable to that label.
+
+\begin{theorem}[Pairwise groups]\label{thm:groups}
+Let \(K\) be a maximal antichain of size \(k\ge6\). Suppose it is partitioned into groups of size one or two such that the incomparable members of each exterior label belong to a single group. Then \(K\) contains a balanced pair. In particular this holds if \(H_K\) is a matching.
+\end{theorem}
+\begin{proof}
+Split the exterior into \(L,U\) by the direction of their comparisons with \(K\). Since \(k>4\), \(L<_P U\). Keep the notation \(A_i,B_i\) for the mean eligible suffix and prefix lengths. The suffix tails are log-concave as in Lemma~\ref{lem:placements}. For members of distinct groups the two events of a nonempty lower suffix are disjoint, so
+\[
+ \frac{A_i}{1+A_i}+\frac{A_j}{1+A_j}\le1,
+\]
+and similarly for \(B\). Discard the groups containing a maximizer of \(A\) and a maximizer of \(B\). At least two members remain. Choose a remaining double group or two singleton groups as \(i,j\). Both selected \(A\)'s and both \(B\)'s are at most one.
+
+In a set of placements write \(W\) for its weight and \(J\) for the weight favoring \(i\prec j\) minus the weight for the reverse. We prove that the sum of \(W-3J\) is nonnegative. For fixed lower eligible lengths \(p,q\) of \(i,j\), the two-label placements in \(L\) have weight \(W=pq+\min(p,q)\) and signed difference \(J=(p-q)\min(p,q)\). Common slots give cancelling orientations, and the extra slots of the longer suffix are earlier. For \(p\ge q\),
+\[
+ \tfrac13p(p-1)-(3J-W)=\tfrac13(p-3q)(p-3q-1)\ge0,
+\]
+since \(p,q\) are integers; for \(p<q\), \(3J-W\le0\). For a log-concave tail \(T\) one has \(\Prob(T\ge s+t)\le\Prob(T\ge s)\Prob(T\ge t)\). Summing over \(s,t\ge1\) gives \(\E[T(T-1)]\le2(\E T)^2\). Thus the averaged deficit from double lower placements is at most \(2/3\), before ordering the central labels. The same applies above. If \(i,j\) are in different groups, such double placements on one side are absent.
+
+Classify placements by the exterior insertions of all labels other than \(i,j\). In each class, inserting \(i,j\) only in the center contributes its full weight to \(W-3J\), by symmetry. An occupied side cannot be used by \(i,j\), by the group condition and the choice of these labels. With one side already occupied by \(t\le2\) labels, the deficit relative to the neutral weight is at most
+\[
+ \frac{2}{k-t}+\frac{2/3}{(k-t)(k-t-1)}<1.
+\]
+With both sides free it is at most
+\[
+ \frac{2(A_i+B_j)}{k}+\frac{2A_iB_j+4/3}{k(k-1)}
+ \le \frac4k+\frac{10/3}{k(k-1)}<1.
+\]
+The single favorable placements cost twice their weight, as do favorable placements in opposite flanks. The double placements on one side use the preceding deficit bound. The denominators come from the factorials of the remaining centrally placed antichain. In these classes the averages on any otherwise unoccupied side are under its uniform exterior word. The classification is disjoint, so the bounds sum. Swapping the roles of \(i,j\) handles the opposite bias.
+\end{proof}
+
+\paragraph{Sharpness for a pair inside the antichain.}
+Take \(K=\{a,b,x,c,d\}\). Place a chain \(L\) of five labels below \(K\) except that \(a\) is incomparable with all of \(L\) and \(b\) with its last two labels. Place a chain \(U\) of five labels above \(K\) except that \(d\) is incomparable with all of \(U\) and \(c\) with its first two labels. Also take \(L<_P U\). All triangles using a label of \(L\) or \(U\) use the pair \(ab\) or \(cd\), respectively. The central edges are exactly \(ab,cd\).
+
+The exterior lower subwords \(\varnothing,a,b,ab,ba\) have weights \(1,5,2,9,3\) and the upper subwords are their duals with the same weights. Permuting the remaining labels in the center gives \(1374\) extensions and the shown counts of the orientations from row to column.
+\[
+ \begin{array}{c|rrrr}
+   & b & x & c & d\\ \hline
+ a &918&1104&1200&1254\\
+ b &   &969 &1119&1200\\
+ x &   &    &969 &1104\\
+ c &   &    &    &918
+ \end{array}
+\]
+Every count exceeds \(916=2\cdot1374/3\). A balanced pair in the full poset is \(a\) and the third label of \(L\), with probability \(77/229\) of \(a\) preceding it. Thus the size condition in Theorem~\ref{thm:groups} is sharp for finding a balanced pair \emph{in} \(K\).
+
+\section{The order on matched central edges}\label{sec:quotient}
+
+Assume from now on that the central edges of induced diamonds form a matching. Call their label sets pairs, and take all other labels as singleton blocks. Write \(E<_P F\) for a \emph{complete} relation between blocks, meaning every member of \(E\) precedes every member of \(F\). A label is an \emph{exclusive successor} of a member of a pair if it succeeds that member and is incomparable with its partner. Define exclusive predecessor dually.
+
+\begin{lemma}[Separation by common incomparables]\label{lem:separation}
+If \(E=\{a,b\}\) is a pair and \(z\) is incomparable with both its members, every exclusive predecessor of either member precedes \(z\), and every exclusive successor follows \(z\).
+\end{lemma}
+\begin{proof}
+If \(x\parallel a\) and \(x<_P b\), then \(x\parallel z\) would give a diamond with central edge \(az\), contrary to the matching. The relation \(z<_P x\) would give \(z<_P b\). Thus \(x<_P z\). The other assertions follow by relabeling or duality.
+\end{proof}
+
+\begin{theorem}[The block quotient]\label{thm:quotient}
+Declare \(E<_{\widehat Q}F\) if some member of \(E\) precedes a member of \(F\) in \(P\). This defines an order on the blocks, and its restriction \(Q\) to the pairs has width at most \(\lfloor\operatorname{width}(P)/2\rfloor\). The graph \(\Inc(\widehat Q)\) has no induced diamond. Comparable blocks with a common incomparable block have a complete relation in \(P\).
+\end{theorem}
+\begin{proof}
+Between a singleton and another block, any comparisons have the same direction. If two pairs \(ab,cd\) had opposite relations, they would have the form \(a<_P c,d<_P b\) with \(a\parallel d,b\parallel c\). Applying Lemma~\ref{lem:separation} to a common incomparable of \(a,b\) gives \(d<_P z<_P c\), impossible. For transitivity it suffices to consider relations through two distinct members \(c,d\) of a pair, say \(a<_P c,d<_P b\). If the relations can be composed at one member, they give \(a<_P b\). Otherwise \(a\parallel d,b\parallel c\), and a common incomparable of \(c,d\) again gives \(a<_P z<_P b\). This proves the order assertion. Incomparable blocks have all cross pairs incomparable, giving the width bound.
+
+An induced diamond in the quotient would lift to one on \(P\) by choosing comparable representatives of its two comparable blocks and arbitrary representatives of the other blocks. The central edge would cross the given blocks, impossible. Finally, all labels incomparable with every member of a block form an ordinal sum of antichains. Otherwise an induced two-edge path among them would give a central edge from one member of that block to the center of the path. Such an edge crosses blocks. The neighbors of a block in \(\Inc(\widehat Q)\) each lie within one antichain of this sum. Comparable neighbors lie in different ones and have a complete relation.
+\end{proof}
+
+Between comparable pairs, one cross relation alone would give a diamond with a central edge between the pairs. Thus there are at least two relations. Call a comparison a \emph{diagonal} if there are precisely two cross relations and they have disjoint endpoints.
+
+\begin{lemma}[Partial relations within a component]\label{lem:distance}
+In a component of \(\Inc(\widehat Q)\), a partial comparison of blocks has incomparability-graph distance three or five. At distance five the blocks are pairs with three cross relations. For the incomparable endpoints of a partial comparison, every common incomparable label belongs to their blocks.
+\end{lemma}
+\begin{proof}
+Let \(E=V_0,\ldots,V_d=F\) be a shortest incomparability path with \(E<_{\widehat Q}F\). For \(j-i\ge2\) one has \(V_i<_{\widehat Q}V_j\). Indeed, all \(V_2,\ldots,V_d\) compare in the same direction with \(V_0\), since consecutive ones are incomparable. Then, for fixed \(j\), the same reasoning applies to \(V_0,\ldots,V_{j-2}\) relative to \(V_j\). At separation two the comparison is complete by Theorem~\ref{thm:quotient}. This rules out \(d=2,4\). For \(d\ge6\) compose \(V_0<_P V_2\), a comparison between \(V_2,V_{d-2}\), and \(V_{d-2}<_P V_d\). For \(d=5\), composition shows that every member of \(E\) precedes some member of \(F\), and some member of \(E\) precedes every member of \(F\). Partiality then forces two pairs with three cross relations.
+
+For missing endpoints \(u\in E,v\in F\), there are blocks \(A,B\) with \(A<_P v\), \(u<_P B\), \(A\parallel u\), \(B\parallel v\), \(A\parallel_{\widehat Q}B\). Use \(A=V_1,B=V_2\) at distance three and \(A=V_3,B=V_2\) at distance five. In the latter case \(u\parallel V_3\) and \(v\parallel V_2\) follow from the complete comparisons \(V_3<_P F\) and \(E<_P V_2\). Any common incomparable \(x\) of \(u,v\) outside their blocks must compare with every member \(a\) of \(A\). Otherwise \(a,v,u,x\) would give a diamond with central edge \(ux\). The direction must be \(A<_P x\) because \(x\parallel v\). Dually \(x<_P B\), a contradiction.
+\end{proof}
+
+\begin{lemma}[The gap in a partial comparison]\label{lem:missing-gap}
+Let \(\{u',u\},\{v,v'\}\) be pairs with \(u'<_P v\), \(u<_P v'\), \(u\parallel v\). In an extension with \(v\prec u\), every intervening label is incomparable with both. Every common incomparable of \(u,v\) lies strictly between \(u'\) and \(v'\) in the poset. In particular inversions of a missing comparison in a diagonal are adjacent.
+\end{lemma}
+\begin{proof}
+If \(v\prec x\prec u\) and \(x<_P u\), then \(x\parallel u'\). Lemma~\ref{lem:separation} puts \(x\) below the common incomparables of the first pair and those below \(v\), a contradiction. The case \(v<_P x\) is dual, and the other directions are impossible in the extension. A common incomparable \(x\) of \(u,v\) cannot be below \(u'\), which precedes \(v\), or incomparable with \(u'\), since the common incomparables of the first pair precede \(v\). Thus \(u'<_P x\), and dually \(x<_P v'\). In a diagonal \(u'\parallel v'\).
+\end{proof}
+
+\begin{theorem}[Separating marked comparisons]\label{thm:marked}
+Mark each missing comparison in a diagonal and the missing comparison in any three-relation pair comparison whose missing endpoints have no common incomparable. Complete all marked comparisons in the direction of the quotient. No other comparison is forced and the induced diamonds are unchanged. If \(R\) is the resulting poset, every extension of \(P\) maps to an extension of \(R\) by swapping the inversions of the marked comparisons. An extension \(\tau\) of \(R\) has exactly \(2^{t(\tau)}\) lifts, where \(t(\tau)\) counts the marked comparisons adjacent in \(\tau\).
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:missing-gap}, all marked inversions are adjacent. Two of them cannot overlap. If they did, they would use three blocks in increasing quotient order and a common middle member \(v\). Its partner \(v'\) lies strictly between the two outer labels in the poset, precluding a three-position overlap. Thus all these adjacent swaps can be made without changing any unmarked comparison. This also proves that the completion forces no unmarked relation. The removed incomparability edges had no common incomparable and hence belonged to no triangle. A newly induced diamond would require an edge removed between two vertices with common neighbors, also impossible.
+
+In a separated word the adjacent marked comparisons are disjoint, by the same partner argument. Any subset of them can be swapped independently to give a valid original extension, and these are all lifts. In particular the probability of a marked inversion is half the mass of its adjacency under the separated law with weights \(2^{t(\tau)}\).
+\end{proof}
+
+\begin{lemma}[Neighbors of an internal diagonal]\label{lem:internal}
+For a diagonal \(a<_P c,b<_P d\) from \(f=\{a,b\}\) to \(g=\{c,d\}\) within a component of \(\Inc(\widehat Q)\), the only exclusive successors of \(a,b\) are \(c,d\), respectively, and the only exclusive predecessors of \(c,d\) are \(a,b\), respectively. Every common incomparable of \(f\) precedes all of \(g\); every common incomparable of \(g\) succeeds all of \(f\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:distance} gives a shortest path \(f,H,K,g\). The comparisons \(f<_P K,H<_P g\) are complete. Suppose that \(a<_P x\) and \(x\parallel b\), with \(x\ne c\). By separation \(H<_P x\). Then \(x\) cannot precede a member of \(K\), and succeeding one would give \(b<_P x\). Thus \(x\parallel K\). Also \(x\parallel d\), since either direction contradicts the diagonal or \(x\parallel b\). A comparison with \(c\) would, by separation for \(g\), force a comparison with \(K\). But if \(x\parallel c\), the labels \(x,c,b\) and a member of \(K\) give a diamond of central edge \(xc\). This proves uniqueness of \(c\), and symmetry and duality give the remaining exclusive labels.
+
+No label can be incomparable with all four members, by Lemma~\ref{lem:distance}. A common incomparable of \(g\) thus compares with a member of \(f\). It cannot be below that member because it would precede a member of \(g\). The uniqueness of exclusive successors of \(f\) then forces it above both. Duality handles the other assertion.
+\end{proof}
+
+\begin{lemma}[Chains of pairs and diagonal paths]\label{lem:paths}
+A nontrivial width-two component of \(\Inc(Q)\) partitions into two chains of pairs, each completely ordered across pairs in \(P\). The diagonals within components of \(\Inc(\widehat Q)\) form directed paths with vertex-disjoint edges except at consecutive steps. At an interior pair of such a path its only asymmetric comparisons are with the two neighbors on the path.
+\end{lemma}
+\begin{proof}
+Cover a width-two component of \(Q\) by two chains \(A,B\). For successive members of \(A\), their intervals of incomparable neighbors in \(B\) must intersect. The endpoints of the intervals are nondecreasing along \(A\); disjoint successive intervals would disconnect the component. Thus successive pairs in either chain have a common incomparable block and compare completely by Theorem~\ref{thm:quotient}.
+
+An internal diagonal is the only one leaving its first pair and the only one entering its second pair, by the uniqueness of the exclusive labels in Lemma~\ref{lem:internal}. This also proves the statement on interior pairs. The directed graph is acyclic by the quotient order, so its components are paths.
+\end{proof}
+
+\begin{theorem}[The sign law of an internal diagonal path]\label{thm:signs}
+Take a positive-length segment of an internal diagonal path. For a pair \(e=\{u,v\}\) at distances \(d_-,d_+\) from its ends, its balance is at least
+\[
+ \frac12\left(1-\frac{3^{-d_-}+3^{-d_+}}{1+3^{-d_--d_+}}\right).
+\]
+In particular the middle of a path segment of length four has balance at least \(16/41\). If the first pair of the segment is the first of the whole path and its members have the same predecessors, that pair is balanced. There is a dual conclusion at the last pair.
+\end{theorem}
+\begin{proof}
+Assign the two members of each pair opposite signs so that the diagonal relations compare equal signs. Separate the interleaved adjacent marked inversions of the segment as in Theorem~\ref{thm:marked}. Record the positions of all pairs and the exterior labels and their orders. The signs in the interior are free in the separated word, since the incident diagonals are the only asymmetric relations there. Each terminal sign can be constrained by the exterior. There is no joint constraint between the signs at the two ends: for length one the diagonal is already separated, and for length at least two transitivity through successive diagonals gives a complete comparison. Indeed, when two successive relations can be composed at different members of the intermediate pair, Lemma~\ref{lem:separation} supplies a common incomparable between the two outer labels.
+
+An adjacent boundary of two separated blocks allows a second lift exactly when their first signs agree; the two middle labels are then incomparable. These extra choices are independent by Theorem~\ref{thm:marked}. A boundary that is adjacent contributes \(M\), and one that is not adjacent contributes \(J\), where
+\[
+ M=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+ \qquad J=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+The normalized one-sided weights on a sign \(\sigma\in\{-1,1\}\) have the forms \(1+\sigma a\), \(1+\sigma b\), with \(|a|\le3^{-d_-}\), \(|b|\le3^{-d_+}\), since the two eigenvalues of \(M\) are \(3,1\), and \(J\) erases the bias. The resulting sign bias is \((a+b)/(1+ab)\) in absolute value. Its maximum over the given bounds is obtained at aligned signs and maximum moduli. Averaging over the recorded data proves the estimate. At a first pair with equal predecessors, the sign there is free as all exclusive successors are in its diagonal. The opposite end contributes a bias of absolute value at most \(1/3\). The dual case is the same. The counting continues to hold if one conditions on the absence of exterior labels between members of any pair they distinguish, since the swaps are adjacent.
+\end{proof}
+
+\begin{theorem}[Balance in a component of pairs]\label{thm:component}
+Let \(C\) be a component of \(Q\)'s incomparability graph of width at most two. Let \(F_C\) be the event that a label exterior to the pairs of \(C\) occurs between the members of a pair in \(C\) and distinguishes them. Some pair of labels in \(C\) has balance at least \((1-\Prob(F_C))/3\).
+\end{theorem}
+\begin{proof}
+Condition on \(F_C^c\) when it has positive probability. Swapping a pair's two members then respects all exterior comparisons and preserves the conditioning event. For a single pair, this gives conditional balance \(1/2\).
+
+In a nontrivial component, use the two chains in Lemma~\ref{lem:paths}. Start at a minimal pair of \(C\) and follow partial comparisons in which one member precedes both members of the target pair and its partner is incomparable with both. Inductively each reached pair has equal predecessors for its two members within \(C\). In fact, its own chain is complete, the preceding pair on the walk supplies a common predecessor, and all earlier pairs in the opposite chain precede both members. No later pair in that opposite chain can contribute a predecessor, since that would make the comparison from the preceding pair complete. The walk ends at a pair \(e\) with equal predecessors and no such outgoing comparison.
+
+If \(e\) has an outgoing diagonal in \(C\), it starts an internal diagonal path among its pairs. These diagonals are internal to a component of \(\Inc(\widehat Q)\) and their inversions are adjacent, by Lemma~\ref{lem:internal}. In the sign count of Theorem~\ref{thm:signs}, equal predecessors within \(C\) and the absence of exterior obstructions leave the initial sign free. This gives conditional balance. If there is no outgoing diagonal, the only outgoing partial comparisons left either lead to a single member of another pair or have three relations. A three-relation comparison is the only partial outgoing comparison, since any earlier or later target in the opposite chain would force completeness in one of the two relations. Thus \(e=\{a,b\}\) has just one exclusive successor \(z\) in \(C\), say \(a<_P z\) with \(b\parallel z\). Swapping \(a,b\) pairs the extensions with \(b\prec a\) with those with \(a\prec b\prec z\). The difference of the two orientations is the mass of \(a\prec z\prec b\). On that event swap \(z,b\). Within \(C\) the swap is valid, because all predecessors of \(b\) precede \(a\) and all successors of \(z\) succeed \(b\). The partner of \(z\) also succeeds both \(a,b\). Any intervening exterior label is inside both pair intervals, hence incomparable with both pairs under the conditioning. The swap respects exterior comparisons and shortens the pair intervals. It proves that the conditioning mass of \(z\prec b\) is at most \(1/2\). If that mass exceeds \(1/3\), the comparison with \(z\) is balanced; otherwise \(a,b\) is balanced. This is the single-exclusive-successor exchange of Fathi~\cite{Fathi} in the conditional setting. If there is no outgoing three-relation comparison either, both predecessor and successor sets of \(e\) within \(C\) coincide, giving conditional balance \(1/2\) by a swap. Multiplying the conditional bound by \(\Prob(F_C^c)\) proves the claim.
+\end{proof}
+
+
+\section{Sources and exclusive labels}\label{sec:sources}
+
+A singleton is called asymmetric if it distinguishes the two members of some pair. Draw an arrow \(E\to F\) between comparable pairs if one member of \(F\) is incomparable with both members of \(E\). A source is a pair with no incoming arrow.
+
+\begin{lemma}[Source structure]\label{lem:sources}
+The arrow graph is acyclic and every directed path is monotone in \(Q\). A pair with an exclusive predecessor has no descending arrow, and one with an exclusive successor has no ascending arrow. A source's exclusive matched successors of either member form a chain. A missing comparison of such a successor with the other member is either marked or has only asymmetric singleton common incomparables. The dual assertions hold for predecessors.
+\end{lemma}
+\begin{proof}
+If an arrow \(E\to F\) is descending, \(F\) has one member \(f\) below both members of \(E\) and a member \(g\) incomparable with both. This uses the exclusion of just one cross relation. Suppose \(u\) is an exclusive predecessor of \(b\) in \(E=\{a,b\}\). Separation gives \(u<_P g\). If \(u<_P f\) it precedes \(a\); if \(f<_P u\) then \(f<_P g\). Thus \(u\parallel f\). Since \(a\) is an exclusive successor of \(f\), a common incomparable of \(f,g\) then lies strictly between \(u,a\), a contradiction. This proves the restriction on arrows. The dual holds for a successor. After a descending arrow the arrival pair has exclusive successors in the departure pair, so the path continues only downwards. The ascending case is dual, giving acyclicity.
+
+An exclusive matched successor \(x\) of \(a\) at a source has partner \(x'\) succeeding \(b\). Otherwise there is just one cross relation, or the two cross relations from \(a\) create an incoming arrow. If \(x,y\) are incomparable exclusive matched successors of \(a\), then \(y\) is a common incomparable of \(b,x\). Lemma~\ref{lem:missing-gap} gives \(y<_P x'\), and dually for the role of \(x,y\) it gives \(x<_P y'\). They cannot be partners by the source condition, so the opposite block comparisons are impossible. Thus the matched exclusive successors form a chain. In an unmarked three-relation comparison, any common incomparable of \(b,x\) is an exclusive successor of \(a\) and an exclusive predecessor of \(x'\) by Lemma~\ref{lem:missing-gap}. The chain argument excludes a matched common incomparable. The dual proof gives the predecessor case.
+\end{proof}
+
+\begin{lemma}[Extremal marked labels]\label{lem:extremal-mark}
+An exclusive successor whose missing comparison is marked is the greatest exclusive successor of that member. A marked exclusive predecessor is the least exclusive predecessor.
+\end{lemma}
+\begin{proof}
+Let \(w\) be the other member. If another exclusive successor \(y\) is incomparable with the marked \(x\), then \(y\) is a common incomparable of \(w,x\), forbidden for a mark. If \(x<_P y\), any extension with \(y\prec w\) has the marked inversion \(x\prec y\prec w\), which is not adjacent. Thus \(y<_P x\). The dual is identical.
+\end{proof}
+
+\begin{lemma}[One orientation of a pair]\label{lem:orientation}
+Let \(a,b\) be a pair. Suppose missing comparisons of \(b\) with all exclusive predecessors of \(a\) are marked. Suppose every exclusive successor of \(b\) that appears before \(a\) is adjacent to \(a\) in that extension. Then \(\Prob(b\prec a)<2/3\).
+\end{lemma}
+\begin{proof}
+Delete the pair and fix a reduced word. All its predecessors precede all its successors, by transitivity or separation through a common incomparable. Let \(n\ge1\) be the number of common legal slots. They give each orientation \(H=\binom{n+1}{2}\) placements. A possible extra slot before the common ones can favor \(b\prec a\) only when \(b\) is placed before an exclusive predecessor of \(a\); adjacency forces at most one such slot. Likewise a possible extra slot after the common ones can favor this orientation only by inverting the comparison with an exclusive successor of \(b\), so there is at most one. A single favorable extra gives \(n\) additional placements. Two give \(2n+1\) and require \(n\ge3\), because the common interval contains the at least two common incomparable labels of the pair, by separation. The ratios are at most two unless \(n=3\) and both extras favor \(b\prec a\), when the counts are \(13,6\).
+
+For each such word let \(u\) be the last predecessor, exclusive to \(a\), and \(z\) the last predecessor of \(b\), immediately before \(u\) by uniqueness of the extra slot. By the mark between \(u,b\), the partner \(w\) of \(u\) precedes \(b\). If \(z=w\) then \(z\parallel u\). Otherwise \(w\) occurs before \(z\). If \(z<_P u\), then \(z\parallel w\), and a common incomparable of \(w,u\) lies after \(z\) by separation and before \(b\) by \(w<_P b,u\parallel b\). This contradicts the choice of \(z\). The other direction is excluded by the word, so \(z,u\) can be swapped.
+
+The swap leaves the common interval and right extra slot unchanged. The left slot is lost if \(z\) is common, giving at most \(9\) favorable and at least \(6\) adverse placements. If \(z\) is exclusive, the left slot favors the opposite order, giving at most \(9\) favorable and at least \(9\) adverse placements. The swap is invertible at the same two positions, and its images have at most one favorable slot. Each compensated pair therefore has ratio less than two. Finally, there is a reduced word in which the predecessors, common incomparables and successors occur in that order. Indeed there are no relations in the reverse directions between these sets. It has at least three common slots, with strict ratio less than two on its own or after compensation. This gives strictness in the total.
+\end{proof}
+
+\begin{lemma}[One distinguishing singleton at a source]\label{lem:single-source}
+Suppose only one singleton \(c\) distinguishes a source \(E=\{a,b\}\), where \(a<_P c\) and \(b\parallel c\). Then all exclusive predecessors are marked. Among the exclusive successors of \(a\), at most one paired label \(y\) is unmarked, and it is incomparable with \(c\). The others form at most one marked greatest label. The exclusive successor set of \(b\) consists of at most one marked label.
+
+If \(P\) has no balanced pair then \(\Prob(a\prec b)>2/3\) and \(\Prob(x\prec b)<1/3\) for every exclusive successor \(x\) of \(a\). If the exclusive successors of \(a\) form a chain, that chain consists of \(c\) and one marked label above it, and \(b\) has a marked exclusive predecessor.
+\end{lemma}
+\begin{proof}
+The unmarked matched labels must admit \(c\) as common incomparable, by Lemma~\ref{lem:sources}. The possible unmarked matched successors of \(a\) form a chain, and two of them would give a diamond with central edge \(bc\). This proves the description, with Lemma~\ref{lem:extremal-mark} for the marked labels. Lemma~\ref{lem:orientation} applies to bound \(b\prec a\), so the majority must be \(a\prec b\).
+
+On \(x\prec b\), all predecessors of \(b\) precede \(x\). Common ones precede \(a\), and an exclusive one after \(x\) would invert its marked comparison with \(a\) without adjacency. If \(x\) is maximal among the exclusive successors of \(a\), all its successors follow \(b\) by transitivity. Swapping \(x,b\) in this event gives \(\Prob(x\prec b)\le1/2\), and thus below \(1/3\). If \(x\) is below the marked greatest successor \(z\), the same swap is valid on \(x\prec b\prec z\): any successor of \(x\) incomparable with \(b\) must be \(z\), since the only other unmarked candidate is incomparable with \(c\). A majority above \(2/3\) for \(x\prec b\) would make this event have mass above \(1/3\), which cannot inject into its reverse.
+
+In the chain case, if \(c\) is the only exclusive successor of \(a\), the inversion \(c\prec b\) is adjacent. An intervening predecessor of \(b\) would invert its marked comparison with \(a\) nonadjacently; an intervening label incomparable with \(b,c\) would have to be an exclusive successor of \(a\) by separation. An intervening successor of \(c\) not above \(b\) would likewise be exclusive. Lemma~\ref{lem:orientation} and its version with \(a,b\) exchanged therefore give balance. Hence the chain has two labels. If \(b\) has no exclusive predecessor, swapping \(a,b\) on \(a\prec b\) is blocked only by an exclusive successor of \(a\) before \(b\), an event of mass \(\Prob(c\prec b)<1/3\). This contradicts the majority bias.
+\end{proof}
+
+\begin{corollary}[Sources without a distinguishing singleton]\label{cor:symmetric-source}
+If a source has no distinguishing singleton, its pair is balanced.
+\end{corollary}
+\begin{proof}
+All missing comparisons with exclusive labels are marked by Lemma~\ref{lem:sources}. Apply Lemma~\ref{lem:orientation} to both orientations.
+\end{proof}
+
+\begin{lemma}[Uniqueness of a source for an exclusive role]\label{lem:unique-role}
+Among sources for which every missing comparison with a matched exclusive label is marked, no singleton can serve twice as an exclusive successor or twice as an exclusive predecessor.
+\end{lemma}
+\begin{proof}
+If \(c\) is an exclusive successor of two sources \(E=\{a,b\}\), \(F=\{a',b'\}\), with \(a,a'<_P c\), their blocks cannot be incomparable, by separation for \(E\). Choose \(E<_Q F\). The relation \(b<_P a'\) is impossible, so \(b\parallel a'\); and \(a<_P a'\) is forced because otherwise \(E\) would have an incoming arrow from \(F\). Then \(a'\) is a marked exclusive successor of \(a\), which cannot precede the other exclusive successor \(c\). The predecessor assertion is dual.
+\end{proof}
+
+\begin{lemma}[The first minority layer]\label{lem:minority}
+Assume \(P\) has no balanced pair, and let \(E=\{a,b\}\) be a source with equal predecessors and \(\Prob(a\prec b)>2/3\). Write \(X\) for the exclusive successors of \(a\). The first layer of the ordinal sum of antichains in \(X\) for which all probabilities \(\Prob(x\prec b)\) are below \(1/3\) exists. It consists of two incomparable labels \(x,y\), at least one of them a singleton. The triple \(\{b,x,y\}\) is maximal, and each exterior label is incomparable with at most one member. If both \(x,y\) are singletons, at least one has a matched successor.
+\end{lemma}
+\begin{proof}
+The incomparability graph on \(X\) is a union of cliques. A two-edge induced path there, together with \(b\), would produce a central edge incident with \(b\) outside its pair. The resulting components are ordered as an ordinal sum. A swap of \(a,b\) in \(a\prec b\) fails only if some label of \(X\) occurs before \(b\), so the latter event has probability above \(1/3\).
+
+Within one layer an event \(x\prec b\prec y\) can be injected into \(b\prec x\) by swapping \(x,b\). The predecessors of \(b\) precede \(a\), and successors of \(x\) either succeed \(b\) in the poset or are in later layers and follow \(y\). Thus no layer has both a comparison above \(2/3\) and one below \(1/3\). The last layer is below \(1/3\) since the swap works on \(x\prec b\) for its labels. The first minority layer cannot consist of one label \(y\): if it were the first of all layers, the event of some \(X\)-label before \(b\) would have mass below \(1/3\); otherwise swapping a label from the preceding layer with \(b\) on the interval event before \(y\) contradicts the jump. By Lemma~\ref{lem:sources}, the first minority layer \(B\) has at most one paired label.
+
+The antichain \(\{b\}\cup B\) is maximal because any other common incomparable must be above \(a\), by separation, and then belong to \(B\). There is no central edge internal to the antichain, so every exterior has at most one incomparable member. Theorem~\ref{thm:four} now forces \(|B|=2\).
+
+If \(x,y\) are both singletons, split the exterior of \(\{b,x,y\}\) into \(L,U\) as before. Every predecessor of \(b\) is a predecessor of \(a\), hence \(L_x=L_y=\varnothing\). If neither singleton has a paired successor, all labels in \(S=\{x,y\}\cup U\) are singletons. A triple in \(S\) has a member in \(U\), so a maximal antichain extending it cannot include labels of \(L\). It has no internal central edge, so size at least four gives balance by Theorem~\ref{thm:four}. If there are triples, choose one in \(S\) maximizing the minimum mean rank. Its upper flank at the last label is a chain or empty, since two incomparable labels in that flank would improve the triple and must be in \(S\). The dual proof of Lemma~\ref{lem:triangle} uses just this chain condition to produce a diamond whose central edge has an endpoint in the triple. Its members are singletons, a contradiction. Thus \(S\) has width at most two, and \(U_x,U_y\) are chains. The flank swap gives \(\upsilon_x,\upsilon_y\le1/3\). Equation~\eqref{eq:bias} reduces to \(\upsilon_y-\upsilon_x\), giving balance in \(x,y\).
+\end{proof}
+
+
+\section{Terminal weights and a triangular boundary}\label{sec:terminal}
+
+A terminal weight at a maximal label \(b\) multiplies the weight of an extension ending in \(b\) by \(1+t\), with \(t\ge0\). All other weights are one. In this section probabilities are taken under the stated weight.
+
+\begin{lemma}[Two maximal labels]\label{lem:terminal}
+Let \(a,b\) be maximal members of a central pair of an order \(R\) with matched central edges. Write \(D\) for their common predecessors and \(C\) for their common incomparables. Assume no central edge lies within \(C\). At most one label \(p\) is an exclusive predecessor, and if present it precedes all \(C\). If the terminal weight at \(b\) has no balanced pair in \(R-b\), exactly one of the following descriptions applies.
+\begin{enumerate}
+\item \(C\) is a chain, and the incomparables of its last label in \(D\) contain a central pair.
+\item \(C\) is an ordinal sum of singletons and a unique double layer \(K\), with at least one layer above \(K\). For some \(i\in K\) the labels of \(D\) incomparable with \(i\) contain a central pair.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The layers of \(C\) are antichains, since a two-edge induced incomparability path in \(C\), with \(a\), would produce a central edge incident with \(a\). Each \(v\in D\) compares with all but at most one label of any layer. Two incomparable members of one layer incomparable with \(v\) would form a central edge with comparable witnesses \(v,a\).
+
+First suppose \(C\) is a chain of at least two labels with last member \(h\). For a reduced word with \(a,b\) deleted let \(n\) be the number of common legal slots. The common slots contribute weight \(n(n+1)+tn\), of which the fraction \((n-1)/n\) places \(a\) before \(h\). There is at most one extra slot, just before \(p\) when \(p\) follows all \(D\). It contributes \(n\) if it is for \(b\) and \(n+t\) if it is for \(a\). In the first case the same fraction places \(a\) before \(h\), and in the second all placements in the extra slot do. Thus \(\Prob(a\prec h)\ge\E[(n-1)/n]\) under the induced reduced-word law. Its weights are increasing in \(n\) for a fixed decision of whether \(p\) follows all \(D\).
+
+If \(p<_P b\), the swap of \(a,p\) in \(a\prec p\) is valid as the predecessors of \(p\) are common. It preserves the terminal weight and gives \(\Prob(a\prec p)<1/3\) in the absence of balance. The swap with the first label of \(C\) can be blocked only when \(p<_P b\) and \(a\prec p\). Hence its probability of following \(a\) is less than \(2/3\), and thus less than \(1/3\). A jump from below \(1/3\) to above \(2/3\) along \(C\) is excluded by swapping \(a\) with the second label on the interval event between consecutive labels. All its relevant predecessors then precede \(a\). Thus \(\Prob(a\prec h)<1/3\) and the law of \(n\) gives \(\Prob(n\ge2)<2/3\).
+
+If the labels of \(D\) incomparable with \(h\) were a nonempty chain \(v_1<_P\cdots<_P v_s\), then \(n\ge2\) is equivalent to \(v_s\prec h\). If they are empty it holds always, already a contradiction. In the nonempty case \(\Prob(v_s\prec h)<1/3\). When \(h\prec v_1\) these two labels are consecutive in the reduced word, and swapping them moves \(h\) later. It does not change whether \(p\) follows \(D\), nor decrease \(n\). Hence \(\Prob(h\prec v_1)\le1/2\), so \(\Prob(v_1\prec h)>2/3\). The interval events between consecutive \(v_i\)'s permit the same consecutive swap with nondecreasing weight, excluding a jump to below \(1/3\). Hence the incomparables of \(h\) in \(D\) have two incomparable labels. They are incomparable with all of \(C\) by transitivity and common-predecessor membership. The first and last labels of \(C\) give the required witnesses for their central edge.
+
+For the other case, condition in the order polytope on the coordinates outside a selected antichain. The terminal law is a mixture of the uniform law and the law conditioned to end in \(b\). In the latter the coordinate of \(b\) provides an additional common upper bound. In either component, if all selected coordinates have the same upper endpoint and at most one interval extends below the largest lower endpoint, the pairwise biases are \(s_i-s_j\), where \(s_i\) averages the probability of being below that lower endpoint and \(\sum_i s_i\le1\). Three such labels give balance: two consecutive differences above \(1/3\) between three ordered \(s_i\)'s force their sum above one. This applies to any layer of \(C\) of size at least three, and to the last layer of size two together with \(a\), by the structure of the layer and its predecessors. The lower endpoints can differ only on at most one label, by the condition on \(D\) and \(p<_P C\).
+
+Thus, when \(C\) is not a chain, it has a double layer \(K=\{i,j\}\) with a later layer. All \(D\) precedes every layer after the first double layer, by the at-most-one rule for that layer. Another double layer would therefore consist of interchangeable labels and give balance. Write \(H\) for the chain before \(K\) and \(h^+\) for its first successor layer. The same swaps along \(H\) as in the chain case bound the chance that \(a\) precedes its last label by \(1/3\) strictly. Let \(\eta<1/3\) be that probability, or if \(H\) is empty let it be \(\Prob(a\prec p)\) when \(p<_P b\) and zero otherwise. At the last label \(h\) of \(C\), the coordinate of \(a\) has a lower endpoint at most that of \(h\) and common upper endpoint, giving \(\Prob(a\prec h)\ge1/2\). The swaps along the tail imply \(\Prob(a\prec h^+)>2/3\).
+
+Write \(D_i=\{v\in D:v\parallel i\}\), and define \(D_j\) likewise. If \(D_j\) is empty, the swap of \(a,j\) on \(a\prec j\) is blocked only on the event defining \(\eta\). This gives \(2\Prob(a\prec j)\le1+\eta<4/3\). Conditional on \(a\prec h^+\) and the other coordinates, \(a,j\) have a common upper bound and the lower bound of \(a\) is at most that of \(j\). Hence \(\Prob(a\prec j)\ge\Prob(a\prec h^+)/2>1/3\), a contradiction. Both \(D_i,D_j\) are nonempty. Every label of one is incomparable with every label of the other, since \(D_i<_P j,D_j<_P i\). Two incomparable labels in \(D_i\) give a central edge with a label of \(D_j\) and \(i\) as comparable witnesses. If both \(D_i,D_j\) are chains, the same first-label and consecutive interval exchanges yield \(\Prob(i\prec\max D_i),\Prob(j\prec\max D_j)<1/3\). For these swaps all earlier relevant predecessors of the chain labels precede \(i\) or \(j\), and all successors of \(i,j\) succeed all \(D\). In the coordinate representation for \(i,j\), the two biases \(s_i,s_j\) are each bounded by the respective probability of preceding the last label of its \(D\)-chain. Since the bias of the pair is \(s_i-s_j\), this gives balance. Thus some \(D_i\) contains the claimed central pair.
+\end{proof}
+
+\begin{lemma}[A terminal source]\label{lem:terminal-source}
+Let \(R\) have matched central edges and a pair \(E=\{a,b\}\) of maximal labels with equal predecessors. Suppose \(E\) is a source, every nonsource is reached by a descending path from \(E\), and every other source has a paired exclusive successor. Under every terminal weight at \(b\) there is a balanced pair in \(R-b\).
+\end{lemma}
+\begin{proof}
+The only maximal pair in \(Q\) is \(E\), and all other pairs have at least one member in its common predecessor set \(D\). In particular there is no central edge within its common incomparable set \(C\). If there is no balance, Lemma~\ref{lem:terminal} gives a pair \(G\subseteq D\) incomparable with either the last member \(i\) of the chain \(C\), or a member \(i\) of its unique double layer. In the second case all later members of \(C\) are singletons, since they succeed all \(D\). If \(G\) were a source, its paired exclusive successor would be above \(i\) by separation. It would have to belong to \(C\), because a comparison with an element of \(D\cup E\) above \(i\) is impossible. Neither description of \(i\) permits this paired successor.
+
+Thus \(G\) is reached by a descending path from \(E\). Its first step reaches a pair \(\{u,w\}\) with \(u\in D,w\in C\). A later member of the path has a label below both \(u,w\) by the arrow relations. Since \(G\subseteq D\), the path continues beyond the first step, giving a label of \(G\) below \(u,w\). If \(C\) is a chain then \(w\le_P i\), a contradiction. With a double layer, either \(w\le_P i\) or \(w\) is the partner of \(i\) in that layer, since no later member is paired. In the latter case \(u\parallel w\) gives \(u<_P i\) by the at-most-one rule. This again contradicts \(G\parallel i\).
+\end{proof}
+
+\begin{lemma}[The triangular boundary law]\label{lem:triangle-law}
+Let \(E=\{a,b\}\), \(F=\{z,d\}\) be pairs with \(a<_P z,d\), \(b<_P d\) and \(b\parallel z\). Suppose their missing comparison has exactly one common incomparable \(c\), which is a singleton. Then \(a<_P c<_P d\), and \(c\) is incomparable only with \(b,z\). Write \(L=P_{<c}\), \(U=P_{>c}\), \(L^*=L+b\), \(U^*=U+z\). All comparisons from \(L^*\) to \(U^*\) are complete except \(b\parallel z\). Let \(A,B\) be the mean eligible suffix of \(L\) for \(b\) and the mean eligible prefix of \(U\) for \(z\). The marginal on \(L^*\) is the terminal weight at \(b\) with parameter \((4+B)/(2+B)\). Dually the marginal on \(U^*\) is the initial weight at \(z\) with parameter \((4+A)/(2+A)\).
+\end{lemma}
+\begin{proof}
+The relations \(a<_P c<_P d\) follow from Lemma~\ref{lem:missing-gap}. Any other \(v\parallel c\) must compare with both \(b,z\), since comparing with neither contradicts uniqueness and comparing with just one creates a central edge incident with \(c\). If \(v<_P b,z\), then \(v<_P c\) by transitivity when \(v<_P a\), or by separation for \(E\) when \(v\parallel a\). If \(b,z<_P v\) use the dual argument. The mixed directions are impossible since \(b\parallel z\).
+
+Every label outside \(\{b,c,z\}\) is incomparable to at most one of them, because two would give a central edge within the triple. Thus if a member of \(L\) were incomparable with \(z\), it would precede \(b\). Every predecessor of \(b\) precedes \(z\), by \(a<_P z\) and separation for \(E\), a contradiction. Dually \(b<_P U\), proving the comparison pattern. Given the exterior words, one can insert \(b\) in \(L\), \(z\) in \(U\), or use central placements. The counts for neither, exactly one, or both exterior placements are \(6\), twice the eligible slot count on that side, and the product of those slot counts. A word of \(L^*\) ending in \(b\) thus has mean completion weight \(6+2B\) in units of \(e(U)\); any other has weight \(2+B\). The ratio gives the claimed terminal parameter. The other side is dual.
+\end{proof}
+
+\begin{proposition}[A triangular boundary with at most one asymmetric singleton on one side]\label{prop:triangle-boundary}
+Under the hypotheses of Lemma~\ref{lem:triangle-law}, if at most one asymmetric singleton precedes \(c\), or at most one follows \(c\), there is a balanced pair.
+\end{proposition}
+\begin{proof}
+By duality use the lower side. Suppose no pair is balanced, and call the possible asymmetric singleton below \(c\) by the name \(p\). There are no arrows between the two sides. Within \(L^*\), a source's missing comparison with a matched exclusive label must be marked except possibly one with a singleton common incomparable \(p\), by Lemmas~\ref{lem:sources} and \ref{lem:missing-gap}. All such common incomparables would be in \(L^*\), by the complete cross comparisons except \(b\parallel z\).
+
+We first verify the claim when there is no asymmetric singleton below \(c\). Then \(E\) is the sole source on its side by Corollary~\ref{cor:symmetric-source}, because an exterior singleton can distinguish only \(E\), through \(c\). All pairs on the lower side are reachable from \(E\) by descending paths. The equal-predecessor and maximality assertions for \(E\) in the lower side are as follows. A predecessor of \(a\) is below \(c\); an exclusive predecessor of \(b\) is also below \(c\), by separation through a common incomparable of \(E\). If a predecessor distinguishes \(E\), it is paired, and its pair is reached from \(E\) by a descending path, forbidden by Lemma~\ref{lem:sources}. If \(E\) is the only pair, a distinguishing predecessor is likewise impossible. Hence the predecessors are equal. The only possible paired successors of \(a\) on the lower side would put a pair above \(E\), and a singleton successor there would distinguish \(a\) from \(b\), since \(b\parallel c\). Thus \(a,b\) are maximal. The original pairs and arrows within the lower side are preserved by restriction, since every common incomparable of a pair on that side is still there. Lemmas~\ref{lem:triangle-law} and \ref{lem:terminal-source} now give balance.
+
+If \(p\) exists and is the unique common incomparable in a missing comparison at a lower source, apply the case just proved with \(p\) in place of \(c\), since no asymmetric singleton precedes \(p\). This excludes unmarked missing comparisons within the lower side at all its sources. A source there other than \(E\) must be distinguished by \(p\) alone. Lemma~\ref{lem:single-source} applies since the exclusive labels in the direction of \(p\) then form a chain (the singleton \(p\) and at most one marked endpoint). It requires paired exclusive labels both above and below. Hence such a source has no outgoing arrow, is not minimal, and is not maximal in \(Q\) on the lower side. It follows that \(E\) is a source and is the unique maximal pair on its side. Every nonsource on that side is reached from \(E\) by a descending path.
+
+If \(E\) has distinct predecessors, the descending-arrow rule and the preceding argument force \(E\) to be the only pair on its side. Indeed, a distinct minimal pair there cannot be a source and would need a descending path from \(E\). The only exclusive predecessor can then be \(p\), and both \(a,b\) are maximal. The set \(C\) of common incomparables contains no central edge or central pair among its predecessor witnesses on the lower side. The terminal law at \(b\) has balance by Lemma~\ref{lem:terminal}.
+
+If \(E\) has equal predecessors, the only possible successor of \(a\) on that side is \(p\); otherwise maximality in \(Q\), or the absence of any other distinguishing singleton, forbids it. When \(a<_P p\), separation puts \(p\) above every other label except \(b\) on the lower side. Delete \(p\) in this case and keep it otherwise. In the deletion, a word in which \(b\) is not last has a unique completion of weight one. A word with \(b\) last has two completions of total weight \(2+t\) if the original terminal parameter was \(t\). Thus the reduced law is still a terminal weight at \(b\). The deletion does not change the pairs or arrows, since \(p\) had only one incomparable there. In the resulting lower order \(a,b\) are maximal with equal predecessors, and every other lower source has a paired exclusive successor, as shown above. Lemma~\ref{lem:terminal-source} gives balance in this case as well.
+\end{proof}
+
+\begin{corollary}[Unmarked comparisons require asymmetric witnesses on both sides]\label{cor:all-marked}
+In a counterexample with matched central edges, an unmarked missing comparison with a matched exclusive label of a source has one common incomparable \(c\), an asymmetric singleton. At least two asymmetric singletons precede \(c\) and at least two follow it. In particular with at most three asymmetric singletons all missing comparisons with matched exclusive labels of sources are marked.
+\end{corollary}
+\begin{proof}
+By duality let \(a<_P z\) and \(b\parallel z\) for a source \(\{a,b\}\) and matched exclusive successor \(z\). Its partner \(d\) succeeds both \(a,b\) for an unmarked comparison, which must have three cross relations. Lemmas~\ref{lem:sources} and \ref{lem:missing-gap} show that its common incomparables are asymmetric singletons. They are pairwise incomparable, since comparable witnesses would make \(bz\) a central edge. Together with \(b,z\) they form a maximal antichain with no internal central edge. Two or more common incomparables would therefore give balance by Theorem~\ref{thm:four}. With just one, Proposition~\ref{prop:triangle-boundary} gives the assertion.
+\end{proof}
+
+
+\section{A single central edge}\label{sec:one-edge}
+
+We use Fathi's balance theorem for finite nonchains with no two disjoint three-element antichains~\cite[Corollary 7.38]{Fathi}.
+
+\begin{lemma}[Exceptions concentrated in part of an antichain]\label{lem:concentrated}
+Let \(K\) be a maximal antichain and \(S\subset K\). Suppose every exterior label incomparable with more than one member of \(K\) has all such members in \(S\). If \(|K\setminus S|\ge4\), there is a balanced pair in \(K\setminus S\). If \(|K|=5\) and \(|S|=2\), there is a balanced pair in \(K\).
+\end{lemma}
+\begin{proof}
+The exterior can be split as \(L<_P U\), since two exterior labels on opposite sides have a common comparable label outside \(S\). For any member outside \(S\), its nonempty lower suffix or upper prefix event is disjoint from that of any other member. Thus, for \(i\notin S\) and \(j\ne i\), \(A_iA_j\le1\) and \(B_iB_j\le1\) by the tail argument of Lemma~\ref{lem:placements}. If \(|K\setminus S|\ge4\), choose two \(i,j\) outside \(S\) and away from the maximizers of \(A,B\). Both their suffix and prefix means are at most one. Among the placements with at most one label on each side, the computation of Theorem~\ref{thm:four} gives \(N\ge2F\) after removing adverse placements. A multiple placement of \(t\ge2\) labels on either side uses only \(S\). Pair its favorable completion using one of \(i,j\) on the other side with the fair completion having every remaining label in the center. For the lower side the weights are proportional to \(B_j(k-t-1)!\) and \((k-t)!\); the latter dominates twice the former. Use the dual bound for the upper side. These fair classes are disjoint, and when both sides have multiple placements the pair is fair in the center.
+
+For \(k=5,|S|=2\), the same proof applies if two members outside \(S\) avoid the chosen maximizers. Otherwise the maxima \(a=\max A_i\), \(b=\max B_i\) occur at distinct members outside \(S\). For the single placements the estimate is
+\[
+ N-2F\ge20-8(x+y)-2xy+(4-2y)u+(4-2x)v
+\]
+with \(x=A_i,y=B_j,u=\sum_{\ell\notin\{i,j\}}A_\ell,v=\sum_{\ell\notin\{i,j\}}B_\ell\).
+If \(a\le3/2\), choose the two members outside \(S\) avoiding the index of \(b\). Then \(y\le1\) and \(v\ge b\). For \(a\le4/3\), use \(v\ge y,u\ge0\) to bound the expression below by \(16-12x\). For \(4/3<a\le3/2\) and \(b\ge4/3\), use \(y\le3/4,v\ge4/3,x\le3/2\), obtaining \(13/12\). The dual covers the case where \(b\le3/2\) and the missing case \(b<4/3\) in the preceding split. Multiple placements contribute nonnegatively as before.
+
+If \(a,b>3/2\), choose \(i,j\) to be the two members of \(S\). Their means on either side are at most \(2/3\). The single-placement surplus then exceeds or equals \(76/9+(8/3)(u+v)\). For double placements below, the suffix lengths \(T_i,T_j\) have tails bounded by \((2/5)^s\) at \(s\ge1\) by disjointness with the maximizer event and log-concavity. Thus the mean of \(T_iT_j+\min(T_i,T_j)\) is at most
+\[
+ \sum_{s,t\ge1}(2/5)^{\max(s,t)}+\sum_{s\ge1}(2/5)^s=20/9.
+\]
+The dual bound holds above. After a double placement on one side at most one other label can be placed on the other side. Even counting all such placements in favor of \(i\prec j\), the combined surplus is at least
+\[
+ \frac{76}{9}+\frac83(u+v)-\frac{40}{9}\left(2+\frac{u+v}{3}\right)
+ =-\frac49+\frac{32}{27}(u+v)>0.
+\]
+Here \(u\ge a\), \(v\ge b\). Reverse \(i,j\) for the other bound in all cases.
+\end{proof}
+
+\begin{theorem}[One central edge in arbitrary width]\label{thm:one-edge}
+If all induced diamonds of the incomparability graph of a finite nonchain have the same central edge, there is a balanced pair.
+\end{theorem}
+\begin{proof}
+The diamond-free case is known. In a counterexample with central edge \(ab\), every exterior exception set of size at least two in a maximal antichain is exactly \(\{a,b\}\), since any exceptional pair gives a central edge. Lemma~\ref{lem:concentrated} therefore handles width at least five. Suppose the width is three or four, and write \(D=\{a,b\}\cup C\), where \(C\) is the common incomparable set of \(a,b\). Each exterior label has all of its incomparabilities in \(D\) in one of \(\{a\},\{b\},C\), since two incomparabilities in a triple \(a,b,c\) would give another central edge and three would put the label in \(C\). Its comparisons with \(D\) all have one direction, by transitivity and \(a,b\parallel C\). Split the exterior accordingly into \(L,U\). Two labels on opposite sides have a common comparable member of \(D\), so \(L<_P U\). For \(x\in D\) write \(L_x,U_x\) for its incomparable sets in these flanks. Let \(K_-,K_+\) minimize the decreasing list and maximize the increasing list of mean ranks, respectively, among all incomparable triples, in lexicographic order.
+
+In width three \(C\) is a chain \(c_1<_P\cdots<_P c_m\). If \(K_-\) is not in a diamond, the exterior condition holds and Lemma~\ref{lem:triangle} forces its newly discovered central edge to be \(ab\). Thus \(K_-=\{k_1,k_2,c_i\}\), where \(k_1,k_2<_P a,b\). In this case \(L_a=L_b=\varnothing\): a member \(x\) of either lies below \(c_i\) and is incomparable with one of \(a,b\). It cannot satisfy \(x<_P k_j\) or \(k_j<_P x\) for \(j=1,2\), and incomparability with both violates the exterior condition on \(K_-\). If \(K_-\) belongs to a diamond, it is \(\{a,b,c_1\}\), and \(L_a,L_b,L_{c_1}\) are chains or empty. Two incomparable labels in one of these flanks could replace the other two labels of the triple by labels strictly below both, improving the lexicographic choice. Dually \(U_a,U_b\) are empty if \(K_+\) is outside the diamonds, and otherwise \(U_a,U_b,U_{c_m}\) are chains or empty.
+
+Whenever \(L_x\) is a chain for \(x=a,b\), the flank swap of Lemma~\ref{lem:triangle} gives \(\lambda_x\le1/3\): all other labels in \(L\) precede \(x\) and all in \(D-x,U\) succeed each label of \(L_x\). If \(U_a=U_b=\varnothing\), the bias of \(a\prec b\) is \(\lambda_a-\lambda_b\). At most one can precede the last label of \(L\), which compares with at least one of them, and if neither does then the swap of \(a,b\) is valid. Hence they would be balanced. The dual also applies. Therefore both extreme triples lie in diamonds, and all flanks of all members of \(D\) are chains or empty (use \(L_{c_i}\subseteq L_{c_1}\), \(U_{c_i}\subseteq U_{c_m}\)). No triple has exactly one member in \(D\), by the chain flanks, or two, since each exterior label's incomparable set in \(D\) belongs to one of the three chains. No triple lies in \(L\) or \(U\), by the extreme choices. All triples thus have the form \(\{a,b,c_i\}\), and Fathi's theorem gives balance.
+
+In width four all size-four antichains contain \(a,b\), for otherwise Theorem~\ref{thm:four} would apply to one of them. The width-two set \(C\) is an ordinal sum of antichains of size at most two: a two-edge incomparability path in \(C\) would give a central edge incident with \(a\) outside \(ab\). A triple with an exterior member satisfies the exterior condition of Lemma~\ref{lem:triangle}, as it does not contain \(a,b\) and cannot extend to a size-four antichain. Suppose \(h(a)<h(b)\). The bias of \(a\prec b\) is at most \(\lambda_a+\upsilon_b\), since outside those two events either the reverse order is forced or both can be swapped between \(L,U\). In a counterexample this sum is strictly larger than \(1/3\).
+
+If \(K_-\subset D\), \(L_a\) is a chain or empty. Two incomparable members would improve the triple with \(a\), by replacing two labels strictly above them when \(a\in K_-\), or producing three labels of mean rank below \(h(b)\) when \(a\notin K_-\). If \(K_-\) has an exterior member, the same argument as in width three gives \(L_a=L_b=\varnothing\). Dually \(U_b\) is a chain or empty, and is empty if the extreme triple \(K_+\) has an exterior member. The chain flank swaps give \(\lambda_a,\upsilon_b\le1/3\). Thus both extreme triples are in \(D\) and both flank masses are positive.
+
+We claim all triples are in \(D\). A triple in \(L\) or \(U\) would improve the corresponding extreme triple. A triple with two members of \(D\) and one exterior member would have to use two incomparable members of \(C\); these would give a new central edge with the exterior member and one of \(a,b\) as witnesses. For a triple \(\{x,v,w\}\) with \(v,w\in L_x\), the case \(x=a\) contradicts the choice of \(K_-\). If \(x\ne a\), then \(v,w<_P a\). Every label of \(L_a\) is below \(x\), incomparable with \(a\), and thus incomparable with both \(v,w\). This contradicts the exterior condition of the triple. The upper case is dual, proving the claim.
+
+If \(C\) has at most one double layer, \(D\) contains no two disjoint triples, so Fathi's result applies. Otherwise let \(c,d\) be the first double layer. Every label of \(U\) succeeds at least one member of the last double layer, as an incomparable to both would give a new central edge. Thus \(U_c=U_d=\varnothing\). The lower flanks \(L_c,L_d\) are chains by the absence of exterior triples. The same flank swaps apply: each member of \(L_c\) is below \(a,b,d\), all later layers of \(C\), and \(U\), while earlier layers of \(C\) already precede \(c\). Thus \(\lambda_c,\lambda_d\le1/3\). The bias of \(c\prec d\) is \(\lambda_c-\lambda_d\), since they can be swapped when both follow \(L\), and at most one occurs before the last lower label. This gives balance.
+\end{proof}
+
+
+\section{At most three asymmetric singletons}\label{sec:three}
+
+In a hypothetical counterexample with at most three asymmetric singletons, Corollary~\ref{cor:all-marked} marks all missing comparisons of sources with matched exclusive labels. We use this fact throughout. By Corollary~\ref{cor:symmetric-source} every source is distinguished by a singleton, and Lemma~\ref{lem:unique-role} assigns each singleton to at most one source for each role. A source distinguished by a single singleton has pairs above and below it and no outgoing arrow, by Lemmas~\ref{lem:single-source} and \ref{lem:sources}. If a source has equal predecessors, the two labels of its first minority layer are asymmetric singletons: a marked matched successor is comparable with every other exclusive successor. A dual statement holds for equal successors. A source with equal predecessors and equal successors would be a balanced pair by a swap.
+
+\begin{lemma}[Sources of both types]\label{lem:both-types}
+In the absence of balance, a source with equal predecessors and a source with equal successors cannot both occur when there are at most three asymmetric singletons.
+\end{lemma}
+\begin{proof}
+Suppose such sources exist. Their minority layers give maximal triples \(\{b,x,y\}\), \(\{w,x,z\}\), where \(b,w\) are the respective members of the sources and \(x,y,z\) are distinct asymmetric singletons. To see the asserted overlap pattern, the two layers cannot use the same singleton pair: maximality and the matching's exterior condition would force the same source member, and then the source would have both predecessor and successor equality. Each layer uses two of the at most three singletons, so the layers share exactly one, \(x\). Because every exterior label is incomparable with at most one member of each triple, the comparisons between \(\{b,y\}\) and \(\{w,z\}\) are complete. They are in the stated forward direction, since \(x\) is an exclusive successor in the first source and an exclusive predecessor in the second.
+
+The incomparable set of \(x\) is an ordinal sum of antichains, since \(x\) is singleton. In it the two double layers \(\{b,y\},\{w,z\}\) are maximal. Write \(M\) for the labels in the intervening layers. Every predecessor of \(x\) is below some member of the first layer, by the exterior condition of that triple, and every successor is above some member of the second. Thus \(P-x=A\oplus M\oplus B\), where \(A\) includes all predecessors of \(x\) and its incomparable layers up to \(\{b,y\}\), and \(B\) includes all successors and its incomparable layers from \(\{w,z\}\) onward. A double layer in \(M\) would give interchangeable labels in \(P\), hence \(M\) is a chain.
+
+Let \(s,t\) be the mean eligible suffix length of \(A\) and prefix length of \(B\) for \(x\), and \(k=|M|\). These means are at least one, since the two maximal labels of \(A\) are \(b,y\) and the two minimal labels of \(B\) are \(w,z\). The weight in units of \(e(A)e(B)\) is \(S=s+t+k+1\). Put \(a_0=\Prob_A(y\text{ last})\), \(d_0=\Prob_B(z\text{ first})\). The insertion counts are
+\[
+\begin{aligned}
+ S\Prob(x\prec b)&=s-a_0, & S\Prob(x\prec y)&=s+a_0-1,\\
+ S\Prob(w\prec x)&=t-d_0, & S\Prob(z\prec x)&=t+d_0-1,\\
+ S\Prob(x\prec m_j)&=s+j &&(1\le j\le k).
+\end{aligned}
+\]
+For example, if \(y\) is last, the slot immediately before \(y\) cannot put \(x\) before \(b\); any earlier eligible slot does, since \(b\) must then be penultimate. The other formulas use the dual count or count central slots. The two minority probabilities \(\Prob(x\prec b)\), \(\Prob(w\prec x)\) are below \(1/3\). If \(k\ge1\), the \(m_j\)-probabilities cannot jump, because \(1/S<1/3\). If all are below \(1/3\), then \(2s+2k-1<t\) and \(2t<s+k+1+3d_0\), implying \(s+k<1+d_0\le2\). The case of all above \(2/3\) is dual. Thus \(k=0\).
+
+On the lower side \(A\) only the first source \(E=\{a,b\}\) can be a source of the arrow graph. In fact \(z\) follows all \(A\), and \(x,y\) can be exclusive only as successors there, a role already occupied at \(E\). All others are reached by descending paths from \(E\). Delete \(y\) from \(A\) to form \(R\). In \(R\), \(a,b\) are maximal with equal predecessors. A successor in a pair of \(A\) would contradict descent from \(E\); an unmatched successor of \(a\) other than \(y\) would be an additional asymmetric singleton, since \(b\) is maximal in \(A\). Both \(x,y\) are above every label of \(R-b\). For common incomparables of \(a,b\), the comparison with \(x\) follows by the layer order, and with \(y\) by the exterior condition of \(\{b,x,y\}\). For common predecessors and \(a\) it follows by transitivity. Thus all pairs of this side and their arrows survive in \(R\).
+
+In a word of \(R\) with \(b\) not last, \(y\) is appended and the number of placements of \(x\), averaged over \(B\), is \(t+2\). A word with \(b\) last allows \(y\) on either side of \(b\) and each lift has weight \(t+3\). Hence the marginal on \(R\) is a terminal weight at \(b\) with parameter \((t+4)/(t+2)\). Lemma~\ref{lem:terminal-source} gives balance, a contradiction.
+\end{proof}
+
+\begin{lemma}[Sources with only one type of equality]\label{lem:one-type}
+In the absence of balance and with at most three asymmetric singletons, there cannot be a source with equal predecessors but no source with equal successors, or the dual situation.
+\end{lemma}
+\begin{proof}
+Suppose there is a source \(E=\{a,b\}\) with equal predecessors, and no source with equal successors. Let \(x,y\) be the singleton minority layer of \(a\) under \(a\prec b\). The source \(E\) is unique of its type, since two such sources would share a singleton exclusive successor by the bound of three and violate Lemma~\ref{lem:unique-role}. All other sources have both kinds of exclusive labels and thus have no outgoing arrow. All nonsources are reached from \(E\) by descending paths.
+
+At least one of \(x,y\) has a paired successor by Lemma~\ref{lem:minority}, so choose a maximal pair \(F\) strictly above \(E\). It is a source. It has exclusive successors but none paired, so the third singleton \(z\) distinguishes \(F\) as a successor, since \(x,y\) already do so at \(E\). It must also be distinguished by \(x\) or \(y\) as a predecessor. Otherwise it is distinguished only by \(z\) and requires a matched exclusive successor. Hence \(z\) follows at least one of \(x,y\) and is below neither, since \(x\parallel y\). Also \(a<_P z\), and \(b<_P z\) because \(b\parallel z\) would make \(z\) an exclusive successor in \(E\).
+
+The singleton \(z\) has no paired successor. Any pair with a member above \(z\) must be a source, since a descending path from \(E\) puts some member below \(a<_P z\). A source has successors from both of its members in every pair above it: a comparison from just one member to the entire upper pair would give an incoming arrow. Thus a maximal pair among pairs with a member above \(z\) is maximal in \(Q\). It has no paired successor, and no exclusive singleton successor, since such a successor would be above \(z\) by transitivity or separation, whereas none of \(x,y,z\) are. This would give a source with equal successors, contrary to assumption.
+
+Every maximal pair is now a source distinct from \(E\) distinguished by \(z\) as exclusive successor. Thus \(F\) is the unique maximal pair. Any third source \(H\) must be distinguished by \(x\) or \(y\) as a predecessor, since the successor roles of all three are occupied and \(z\) has no paired successor. The predecessor roles cannot repeat across sources. Up to symmetry, \(x\) is a predecessor at \(H\) and \(y\) at \(F\). Then \(y\) is below both members of \(H\): it cannot distinguish \(H\), and being above or incomparable with both would give \(x<_P y\) by transitivity or separation. But \(H<_Q F\) and a member of \(F\) incomparable with \(y\) is then incomparable with both members of \(H\). That gives an incoming arrow into \(F\), a contradiction. So \(E,F\) are the only sources.
+
+The label \(a\) precedes both members of \(F\). If both \(x,y\) are exclusive predecessors there, they precede different members by the exterior condition of \(\{b,x,y\}\). If just one is, the other precedes both by the argument of the preceding paragraph. Every pair except \(E,F\) is below \(E\) in \(Q\), so \(b\) has no exclusive successor among paired labels. Nor can an asymmetric singleton be an exclusive successor of \(b\).
+
+Set \(U=P_{>a}\) and \(L=P-U\). In \(L\) the labels \(a,b\) are maximal with equal predecessors. In fact \(L-b<_P U\). For \(a\) and its predecessors this is immediate. A common incomparable \(v\) of \(E\) precedes \(x,y\) by separation. It precedes exclusive successors of \(a\), also by separation. A successor \(u\) of both \(a,b\) must succeed at least one of \(x,y\), since \(b<_P u\) and the triple \(\{b,x,y\}\) admits at most one incomparable per exterior label. Thus \(v<_P u\).
+
+Conditional on the words of \(L,U\), concatenate them when \(b\) is not last in its word of \(L\). When \(b\) is last, it may also follow any eligible initial segment of the \(U\)-word. The marginal of \(L\) is therefore a terminal weight at \(b\). All pairs except \(F\) are in \(L\). Their common incomparables remain there because each pair has a member of \(L-b\), which precedes all \(U\). Their graph is preserved and all are reached from \(E\). Lemma~\ref{lem:terminal-source} gives a balanced pair. The other orientation of the lemma is dual.
+\end{proof}
+
+\begin{lemma}[The remaining two-pair configuration]\label{lem:two-pairs}
+If there is no balanced pair and at most three asymmetric singletons, there must be exactly three, ordered \(p<_P c<_P q\), and precisely two central pairs \(E<_Q F\). The pair \(E\) is distinguished by \(p\) as a predecessor and \(c\) as a successor, and \(F\) by \(c\) as a predecessor and \(q\) as a successor.
+\end{lemma}
+\begin{proof}
+With at most one central pair Theorems~\ref{thm:diamond-free} and \ref{thm:one-edge} apply. Lemmas~\ref{lem:both-types} and \ref{lem:one-type} exclude sources with either equality. Hence no source has an outgoing arrow, and all pairs are sources. Choose a minimal pair \(E\) and a distinct maximal pair \(F\). Each needs at least two distinguishing singletons, since one would force both an upper and a lower pair. The minimal pair has an exclusive predecessor, necessarily singleton, and the maximal has an exclusive singleton successor. Some singleton must be shared, and is a successor at \(E\) and a predecessor at \(F\). It cannot repeat a role, and the opposite roles would place \(F<_Q E\). At most three labels are available, so the two unshared labels are the exclusive predecessor of \(E\) and the exclusive successor of \(F\). These labels compare with the shared one, by transitivity or separation for each pair, in the order \(p<_P c<_P q\).
+
+A further pair, necessarily a source, could be distinguished only by \(p\) as a successor or \(q\) as a predecessor, by occupied roles. This would contradict minimality of \(E\) or maximality of \(F\), respectively.
+\end{proof}
+
+
+\begin{theorem}[Three asymmetric singletons]\label{thm:three}
+A finite nonchain with matched central edges and at most three asymmetric singletons has a balanced pair, with no restriction on width.
+\end{theorem}
+\begin{proof}
+Suppose no pair is balanced. By Lemma~\ref{lem:two-pairs}, write the two pairs as \(E=\{a,b\}\) and \(F=\{z,d\}\), with \(a<_P c<_P d\) and \(b,z\parallel c\). The source \(E\) has at most one marked exclusive successor of \(a\), which, if present, follows \(c\). Call it \(v\). Every predecessor of \(b\) precedes \(v\): common predecessors precede \(a\), and \(p<_P c<_P v\) if \(p\) is exclusive to \(b\). Every successor of \(v\) follows \(b\) by maximality among the exclusive successors of \(a\). Thus the swap of \(v,b\) gives \(\Prob(v\prec b)<1/3\). Swapping \(c,b\) in \(c\prec b\prec v\), or on the whole event \(c\prec b\) when \(v\) is absent, shows \(\Prob(c\prec b)<1/3\) as well.
+
+If \(p<_P a\), the swap of \(a,b\) on \(a\prec b\) is obstructed only by an exclusive successor of \(a\) preceding \(b\). That event has mass \(\Prob(c\prec b)<1/3\), giving \(\Prob(a\prec b)<2/3\). In the dual order apply Lemma~\ref{lem:orientation} to the original orientation \(b\prec a\). Its predecessor inversions are marked (the exclusive successors of \(b\) in \(P\)), and the inversion with the sole unmarked successor \(p\) in the dual must be adjacent. For that adjacency, an intervening label in the inversion would either invert a marked comparison nonadjacently or be another exclusive successor of the same member, by separation, as in Lemma~\ref{lem:single-source}. This bounds both orientations below \(2/3\), a contradiction. Thus \(p<_P b\); dually \(z<_P q\). Now \(a\) has no exclusive predecessor and the exclusive successors of \(b\) are marked. Lemma~\ref{lem:orientation} forces \(a\prec b\) to be the majority. The dual majority is \(z\prec d\). Also \(p\prec a\) is the majority, by swapping \(a,p\) when \(a\prec p\), since every predecessor of \(p\) is common to \(a,b\) and all successors of \(a\) succeed \(p\). Dually \(d\prec q\) is a majority.
+
+The relation \(b<_P z\) must hold. Otherwise \(c\) is a common incomparable of the missing endpoints \(b,z\), which contradicts their mark, including for a diagonal. Every other \(v\parallel c\) has symmetric relations with both pairs (only \(p,c,q\) are asymmetric singletons). Such \(v\) succeeds both \(a,b\) by separation or transitivity, and precedes both \(z,d\) dually. Put \(M=\{v:v\parallel c\}\setminus\{b,z\}\), \(L^*=P_{<c}+b\), and \(U^*=P_{>c}+z\). In \(L^*\), the pair \(a,b\) consists of maxima, with common predecessors \(D_L\), common incomparables \(C_L\), and \(p\) as the sole exclusive predecessor of \(b\). In \(U^*\) the dual sets are \(D_U,C_U\) with \(q\) the sole exclusive successor of \(z\). By separation \(p<_P C_L\) and \(C_U<_P q\), and each \(C_L,C_U\) contains at least two labels. The comparisons from \(L^*\) to \(U^*\) are complete except possibly \(a\parallel z,b\parallel d\), since remaining labels distinguish neither opposite pair. These missing comparisons, if present, are marked. If \(M\ne\varnothing\) they are complete by transitivity through \(M\).
+
+Complete the marked comparisons, and fix a word with \(a,b,c,z,d\) deleted. Before adding \(c\), the left pair has \(n\ge1\) common slots and \(i\in\{0,1\}\) extra slots for \(a\), just before \(p\) if there is such a slot. The right pair has the dual counts \(m,j\). Put
+\[
+ \begin{aligned}
+ L_0&=n(n+1+i), & u&=(n+i)/L_0, & u'&=n/L_0, & s&=in/L_0,\\
+ U_0&=m(m+1+j), & v&=(m+j)/U_0, & v'&=m/U_0, & t&=jm/U_0.
+ \end{aligned}
+\]
+Here \(L_0,U_0\) are the placement counts, \(u,u'\) the fractions putting \(b,a\) last at the left boundary, \(v,v'\) the fractions putting \(z,d\) first at the right boundary, when those slots touch the interval for \(c\). The initial signed biases for \(a\prec b,z\prec d\) are \(s,t\). These formulas follow by counting slots with repetition for the two members, with the additional \(in\) placements on the left and \(jm\) on the right. After inserting \(c\) and allowing marked reversals, let \(Z\) be the total weight and \(N_L,N_U\) the signed weights for the same two pair orientations, in units of \(L_0U_0\). We show the sum of \(L_0U_0[3(N_L+N_U)-2Z]\) is nonpositive.
+
+\emph{The case \(M=\varnothing\).}
+Let \(\varepsilon,\eta\) indicate absence of \(a<_P z,b<_P d\), respectively. The central placement of \(c\) adds no marked reversal. Putting \(c\) before \(b\) when \(b\) is last on the left permits the reversal of \(b,d\) if \(d\) starts the right word and their comparison was absent. Putting \(c\) after \(z\) gives the dual reversal of \(a,z\). These reversals preserve the two internal orientations. The resulting expressions are
+\[
+ \begin{aligned}
+ Z&=1+u+v+\varepsilon u'v+\eta uv',\\
+ N_L&=(1+v)s+(1+\eta v')u-\varepsilon u'v,\\
+ N_U&=(1+u)t+(1+\varepsilon u')v-\eta uv' .
+ \end{aligned}
+\]
+Thus \(3(N_L+N_U)\le2Z\) is equivalent to
+\[
+ u+v+3(s+t+sv+tu)\le2+2(\varepsilon u'v+\eta uv').
+\]
+If \(i=0\) then \(s=0,u\le1/2\), and if \(i=1\) then \(n=|C_L|+1\ge3\), \(s=1/(n+2),u=(n+1)/(n(n+2))\). Use the same bounds on the right. If \(i=j=0\), the left side is at most \(1\), and if one of \(i,j\) is zero, it is at most \(5/3\). If both are one and at least one of \(n,m\) is at least four, monotonicity gives \(11/6\). At \(i=j=1,n=m=3\) it is \(154/75\), and either missing comparison adds \(8/75\) to the right side. The verifier checks these endpoints.
+
+The only remaining case is complete cross comparisons with \(|C_L|=|C_U|=2\). The marginal on \(L^*\) is then the terminal weight at \(b\) with parameter \(1/(1+\Prob_{U^*}(z\text{ first}))\): beyond the central slot and the possible right slot, one left slot is added if \(b\) is last. The two labels of \(C_L\) form a chain, since \(ab\) is central. Lemma~\ref{lem:terminal} gives balance, as there is no other central pair on the left.
+
+\emph{The case \(M\ne\varnothing\).}
+Every label of \(M\) follows \(p\) and precedes \(q\). In the fixed reduced word let \(g\) be the number of slots between the last member below \(c\) and the first above \(c\). These slots accept \(c\) after \(a,b\) and before \(z,d\). There is also a placement immediately before \(b\) when \(b\) is last on the left and all \(M\) occurs after the lower exterior word, and one immediately after \(z\) under the dual condition. Denote the two exterior-word conditions by \(\alpha,\gamma\), respectively. Then
+\[
+ Z=g+\alpha u+\gamma v,\qquad
+ N_L=(g+\gamma v)s+\alpha u,\qquad
+ N_U=(g+\alpha u)t+\gamma v .
+\]
+The surplus \(3(N_L+N_U)-2Z\) is therefore
+\[
+ g(3(s+t)-2)+\alpha u(1+3t)+\gamma v(1+3s).
+\]
+Here \(s,t\le1/3\). If \(\alpha=\gamma=0\), it is nonpositive. If both are one, \(g\ge2\), \(s,t\le1/5\) and \(u,v\le1/2\), which also suffice. For \(\alpha=1,\gamma=0,i=0\), use \(s=0,u\le1/2\). For \(i=1\), the expression is at most \(g(3/(n+2)-1)+2(n+1)/(n(n+2))\), nonpositive for \(n\ge4\) or \(g\ge2\). If \(t<1/3\), then \(t\le1/4\), and the bounds \(g\ge1,s\le1/5,u\le4/15\) suffice. Up to duality the only positive case is \(\alpha=1,\gamma=0,i=j=1,n=3,m=1,g=1\), with surplus six in unnormalized counts.
+
+Group each exceptional word by its fixed internal words of the lower exterior, the upper exterior, and \(M\). Consider the words within this group with the lower exterior first, then an interleaving of \(M,C_U\), then \(q\) and the word of \(D_U\). They include the exceptional word: \(\alpha=1\) puts \(M\) after the lower exterior, and \(j=1\) puts \(q\) before all \(D_U\). Here \(\alpha=i=j=1,n=3\), and \(g\) is one plus the number of initial \(M\)-letters in the interleaving, while \(m\) is one plus the number of terminal \(C_U\)-letters. Substitution gives the unnormalized surplus
+\[
+ m[(3-21m)g+4m+20]+24\gamma(m+1).
+\]
+It is six at \(g=m=1\). With \(\gamma=0\) and other \(g,m\), it is at most \(-12\); with \(\gamma=1\), \(g\ge2,m\ge3\), and it is at most \(-168\). The endpoint bounds follow by decrease in the relevant integer arguments.
+
+At least half of the valid words in each such group have \(g>1\) or \(m>1\). All comparisons between the two interleaved words are from \(M\) to \(C_U\). In a uniformly shuffled word beginning with \(C_U\), interchange its first symbol with a uniformly chosen \(M\)-symbol and refill the internal words. The resulting word is uniform conditional on beginning with \(M\), and the change preserves validity, since no prefix loses an \(M\)-symbol. Hence among valid words the fraction beginning with \(M\) is at least \(|M|/(|M|+|C_U|)\). The analogous last-symbol change gives fraction ending with \(C_U\) at least \(|C_U|/(|M|+|C_U|)\). One of these bounds is at least \(1/2\). The groups are disjoint on each side, and a negative word can belong to at most one group of each of the two dual types. Assign half of its negative surplus to each side. Each group can then pay for all its positive words using at least six per negative word. This proves the total bound, contradicting the two simultaneous majorities.
+\end{proof}
+
+
+\section{An exact boundary example}\label{sec:boundary-example}
+
+The seven asymmetric and paired labels in Lemma~\ref{lem:two-pairs} need not themselves contain a balanced pair. To see this, take \(p,a,b,c,z,d,q\) and two chains \(h_0<h_1\) and \(t_0<t_1\), and take the transitive closure of
+\[
+ \begin{gathered}
+ p<b,\qquad p<h_0<h_1<c,\qquad a<c,\qquad a,b,h_1<z,\\
+ b,c<d,\qquad b,c<t_0<t_1<q,\qquad z<q .
+ \end{gathered}
+\]
+The only central edges are \(ab,zd\), and the asymmetric singletons are \(p,c,q\), with \(p<c<q\). The comparisons of the two pairs are complete. There are \(345\) extensions. Among the seven labels in \(p,a,b,c,z,d,q\) order, the only incomparable pairs are adjacent in that order. Their six forward probabilities are
+\[
+ \frac{91}{115},\qquad \frac{77}{115},\qquad \frac{19}{23},\qquad
+ \frac{19}{23},\qquad \frac{77}{115},\qquad \frac{91}{115}.
+\]
+All exceed \(2/3\), while \(\Prob(a\prec h_0)=163/345\) gives a balanced pair. The example explains the need to retain the rest of the two sides in the insertion count.
+
+The companion verifier reconstructs the two finite orders in the examples, enumerates their extensions, and identifies the central edges by searching for comparable common incomparable witnesses. It checks the graph in Figure~\ref{fig:diamond}, the finite sign calculation in Theorem~\ref{thm:exceptions}, and the rational inequalities in the placement and two-pair bounds. All arithmetic is exact.
+
+\begin{thebibliography}{9}
+\bibitem{ACPP} M.~Aires, S.~H.~Chan, I.~Pak, and G.~Panova,
+\emph{Breaking the infinite barrier in the \(1/3\)--\(2/3\) conjecture},
+\href{https://arxiv.org/abs/2609.30888v2}{arXiv:2609.30888v2} (2026).
+
+\bibitem{Fathi} K.~Fathi,
+\emph{Gold certificates and balanced pairs: selection, conditional
+inequalities, and the one-third--two-thirds conjecture}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.23933091}{doi:10.5281/zenodo.23933091}.
+
+\bibitem{Linial} N.~Linial,
+\emph{The information-theoretic bound is good for merging},
+SIAM J. Comput. \textbf{13} (1984), 795--801.
+\href{https://doi.org/10.1137/0213049}{doi:10.1137/0213049}.
+
+\bibitem{Stanley1981} R.~P.~Stanley,
+\emph{Two combinatorial applications of the Aleksandrov--Fenchel inequalities},
+J. Combin. Theory Ser. A \textbf{31} (1981), 56--65.
+\href{https://doi.org/10.1016/0097-3165(81)90053-4}{doi:10.1016/0097-3165(81)90053-4}.
+\end{thebibliography}
+\end{document}
+
