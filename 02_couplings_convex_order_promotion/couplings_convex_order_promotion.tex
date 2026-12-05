@@ -1,0 +1,583 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\LE}{\mathcal L}
+\newcommand{\OP}{\mathcal O}
+\newcommand{\ind}{\mathbf 1}
+
+\title{Insertion slots and couplings for linear extensions}
+\author{Andres Aguilera\\
+\small Independent Researcher\\
+\small\href{https://orcid.org/0009-0006-3160-0684}{ORCID 0009-0006-3160-0684}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deleting an element from a uniform linear extension biases the resulting word by the number of legal insertion slots. We bound this slot count in convex order by a translated geometric random variable of the same mean. We construct couplings that localize changes to one segment between common prefix ideals or that control the set of elements following a contracted interval. An anchored coupling of order-polytope fibers gives a sharp Lipschitz bound on conditional insertion lengths. Sch\"utzenberger promotion couples the reductions associated with every ideal on a single random saturated chain and identifies the conditional law of the unselected insertion slots. Exact examples show several limits of transferring a balanced comparison through these operations.
+\end{abstract}
+
+\section{Introduction}
+
+We consider uniform linear extensions of finite partially ordered sets. Under deletion, the induced law on extensions of the smaller poset generally differs from its uniform law. An exact expression for its density is immediate from the legal insertion slots. The aim here is to control the density and to construct couplings that give comparison-specific bounds.
+
+Our first results use rank-gap log-concavity of Kahn and Saks~\cite{KS} and a two-copy count. They imply bounds on total variation, variance, and extension counts after replacing a label by a chain. A separate construction conditions on the common prefix ideals of two extensions. Related segment interchanges appear in Fathi~\cite{Fathi}. We use the dependence of the slot count on at most two segments to construct a coupling that changes at most one segment.
+
+Two further constructions use the geometry and dynamics of extensions. In the order polytope, an anchored update couples the fibers of a signed coordinate difference. It gives simultaneous comparison inequalities under interval contraction and a sharp Lipschitz constraint for reinsertion profiles. We also obtain a prefix coupling after removing a filter from the self-dual Fishburn inequality of Chan and Pak~\cite{ChanPak}. This coupling concerns agreement of words under deletion. Virtanen's inclusion coupling~\cite{Virtanen} concerns nested prefix sets in different rank fibers of a single poset. For ideal cuts, a stopped sequence of swaps gives a mixture of elementary reductions. Ordinary promotion~\cite{Promotion} puts all these mixtures on one random chain.
+
+A pair is \emph{balanced} if its two orientations each have probability at least \(1/3\). Our transfer statements give sufficient conditions for balance and apply at arbitrary width. The general \(1/3\)--\(2/3\) conjecture remains open. Section~\ref{sec:examples} records exact examples and describes the accompanying verifier.
+
+\section{Notation and slot counts}\label{sec:slots}
+
+Write \(\LE(P)\) for the set of extensions of \(P\), \(e(P)=|\LE(P)|\), and \(\Prob_P,\E_P\) for the uniform law and its expectation. We write \(u\prec v\) for the order in an extension and \(u<_P v\) for the poset relation. A prefix ideal is the set of labels in an initial segment of an extension. We use \(t_+=\max(t,0)\).
+
+Fix \(z\in P\), let \(Q=P-z\), and put \(m=|Q|\). Let \(D\) and \(U\) denote the strict predecessors and successors of \(z\). In a word of \(Q\), let \(R\) be the last position of \(D\) and \(S\) the first position of \(U\), with defaults \(0,m+1\), respectively. Slot \(k\) is the gap after \(k\) labels. Thus the legal slots are \(R\le k<S\), and their number is \(W=S-R\). The law \(\mu\) induced on \(Q\) by deletion from \(P\) has density \(W/\E_Q W\) with respect to the uniform law \(\nu\).
+
+\begin{theorem}[Convex order of slot counts]\label{thm:slots}
+Put \(\ell=\E_Q W-1\), \(\theta=\ell/(1+\ell)\), and \(G(k)=\E_Q(W-k)_+\). Then \(G\) is log-concave on the nonnegative integers and
+\[
+ G(k)\le (1+\ell)\theta^k\qquad (k\ge1).
+\]
+In convex order, \(W\preceq_{\rm cx}1+X\), where \(X\) is geometric on the nonnegative integers with mean \(\ell\). The comparison is asymptotically sharp at every fixed limiting mean, including for an element with both predecessors and successors.
+\end{theorem}
+\begin{proof}
+Replace \(z\) by a chain of two copies with the same exterior relations. For a word with \(W\) slots, exactly \((W-k)_+\) placements of the two copies have rank difference \(k+1\). This allows both copies in one slot for \(k=0\). The rank-gap inequality of Kahn and Saks~\cite[Theorem 2.5]{KS} gives log-concavity of \(e(Q)G(k)\). Since \(G(0)=1+\ell\) and \(G(1)=\ell\), all successive positive ratios are bounded by \(\theta\).
+
+The bounding sequence is the integrated tail of \(1+X\). Both integrated tails are affine between successive integer thresholds. Equality of means and the integrated-tail characterization of convex order give the result. Equivalently, on the integers one can expand a convex function as an affine function plus nonnegative multiples of \((w-k)_+\).
+
+For sharpness take \(Q\) to be two disjoint chains of lengths \(d,u\) and put \(z\) above the first chain and incomparable with the second. Then \(W-1\) counts the terminal letters of the second chain after the first chain is exhausted. It has mean \(u/(d+1)\), by exchangeability of the \(d+1\) gaps of the first chain, and
+\[
+ \Prob_Q(W-1\ge k)=\prod_{j=0}^{k-1}\frac{u-j}{d+u-j}\qquad(0\le k\le u).
+\]
+As \(d,u\) tend to infinity with \(u/(d+1)\to\ell>0\), these tails converge to those of \(X\) and are bounded by a summable geometric sequence. An absolute maximum above \(P\) gives \(z\) a successor and leaves its slot law unchanged. The mean-one case is attained by \(W=1\).
+\end{proof}
+
+\begin{corollary}[Variation, variance and slack]\label{cor:slot-bounds}
+Let \(j=\lfloor\ell\rfloor+1\). Then
+\[
+ \|\mu-\nu\|_{\TV}\le\frac{j\theta^j}{1+\ell},\qquad
+ \Var_Q W\le\ell(1+\ell).
+\]
+In a uniform extension of \(P\), let \(B,C\) be the numbers of legal slots strictly to the left and right of the chosen slot. For integers \(i,j\ge0\),
+\[
+ \Prob_P(B\ge i,\ C\ge j)=\frac{G(i+j)}{G(0)}
+ \le \Prob_P(B\ge i)\Prob_P(C\ge j).
+\]
+Both slacks have the same tail, bounded by \(\theta^k\) at \(k\ge1\).
+\end{corollary}
+\begin{proof}
+The density formula gives variation distance \(\E_Q(W-1-\ell)_+/(1+\ell)\). The geometric comparator bounds its numerator by \(\E(X-\ell)_+=j\theta^j\), using memorylessness above \(j\). Convex order gives the variance bound. Each word has \((W-i-j)_+\) placements with the stated slacks, giving the joint probability. Decreasing ratios give \(G(i+j)G(0)\le G(i)G(j)\).
+\end{proof}
+
+\begin{corollary}[Cloning into a chain]\label{cor:clones}
+Let \(E_r\) count the extensions after replacing \(z\) by a chain of \(r\) copies with the original exterior relations, and put \(E_0=e(Q)\). For \(r\ge1\),
+\[
+ E_r/E_0\le (E_1/E_0)^r,\qquad E_r^2\ge E_{r-1}E_{r+1}.
+\]
+\end{corollary}
+\begin{proof}
+The copies choose slots with repetition, so \(E_r/E_0=\E_Q\binom{W+r-1}{r}\). This polynomial in \(W\) is convex for \(W\ge1\), and its expectation at \(1+X\) is \((1+\ell)^r\) by the binomial series. For the second inequality, add one new top copy to the chain of \(r-1\) copies and apply the first inequality with two clones of the new copy.
+\end{proof}
+
+\begin{proposition}[Bounds using the slot histogram]\label{prop:histogram}
+For \(0\le p\le1\) put \(H(p)=\min_{k\in\mathbb Z_{\ge0}}\{kp+G(k)\}\).
+For an event \(F\) on \(Q\) of uniform mass \(p\),
+\[
+ 1-\frac{H(1-p)}{\E_Q W}\le\Prob_P(F)\le\frac{H(p)}{\E_Q W}.
+\]
+Both endpoints are attained among events of mass \(p\).
+\end{proposition}
+\begin{proof}
+Use \(W\ind_F\le k\ind_F+(W-k)_+\). For equality take the \(p\,e(Q)\) words of largest weight, breaking ties arbitrarily, and choose \(k\) between the largest excluded weight and the smallest included weight. The endpoint cases use \(k=\max W\) or \(k=0\). Passing to the complement gives the lower bound.
+\end{proof}
+
+\section{A coupling on common prefix segments}\label{sec:segments}
+
+In a pair of words \(\sigma,\tau\) of \(Q\), the common prefix ideals form a chain from the empty ideal to \(Q\). A \emph{segment} is the set of labels between successive common ideals. If \(D\ne\varnothing\), let \(B_D\) be the segment ending at the first common ideal containing \(D\). If \(U\ne\varnothing\), let \(B_U\) end at the first common ideal meeting \(U\). Empty \(D\) or \(U\) contributes an empty segment. For a comparison \(F\), let \(I_D(F),I_U(F)\) indicate that its two labels belong to those segments.
+
+\begin{theorem}[One-segment coupling]\label{thm:segments}
+The laws \(\nu,\mu\) admit a coupling whose outputs differ in at most one of \(B_D,B_U\) of a sampled pair. Whenever they differ, the word of law \(\mu\) has more legal slots. If the segments are distinct, the coupled \(R\) can only decrease and the coupled \(S\) can only increase under the change from \(\nu\) to \(\mu\).
+
+To calculate the orientation changes, take \(\sigma,\tau\) independently uniform on \(Q\), and set
+\[
+ \psi_F=(\ind_F(\sigma)-\ind_F(\tau))
+      \bigl[(R_\tau-R_\sigma)I_D(F)+(S_\sigma-S_\tau)I_U(F)\bigr].
+\]
+The probabilities that the coupling changes the orientation towards and away from \(F\) are
+\[
+ \rho_F^+=\frac{\E_{Q\otimes Q}(\psi_F)_+}{2\E_Q W},\qquad
+ \rho_F^-=\frac{\E_{Q\otimes Q}(-\psi_F)_+}{2\E_Q W}.
+\]
+In particular, \(\Prob_P(F)-\Prob_Q(F)=\rho_F^+-\rho_F^-\). Balance transfers if
+\[
+ 1/3+\rho_F^-\le\Prob_Q(F)\le2/3-\rho_F^+.
+\]
+\end{theorem}
+\begin{proof}
+Sample one word of law \(\mu\) and another of law \(\nu\). Record their common ideals and the unordered pair of subwords in every segment. Under the uniform product law, assignments of the subwords to the two words are independent fair choices in segments where they differ. Every reassignment gives valid words because comparisons across segments are respected, and the set of common ideals is unchanged.
+
+In the recorded data, \(R\) depends only on the choice in \(B_D\), and \(S\) only on the choice in \(B_U\). Group the contributions of \(W=S-R\) by segment. Let \(d_j\) be the difference of the two possible contributions in segment \(j\), marking the larger one. Then
+\[
+ W=w_0+\sum_jd_j\ind_{\{\text{marked choice in }j\}},\qquad
+ \overline W=w_0+\tfrac12\sum_jd_j,
+\]
+where \(w_0\ge1\) is the minimum legal slot count over the assignments. The law of the data has density \(\overline W/\E_Q W\) relative to uniform product sampling. Conditional on the data, the first word is obtained by taking all choices fair with probability \(w_0/\overline W\), or forcing the marked choice in segment \(j\) with probability \(d_j/(2\overline W)\) and taking the other choices fair. The second word has the same mixture with the forced choice reversed, since in the sampling construction it receives the complementary assignment. Thus one may couple the two conditional marginals by using the same mixture term and the same free choices.
+
+A comparison can change only when its two labels belong to the forced segment. Its signed change has the sign of the difference of its indicators times the slot-weight difference on that segment. If \(B_D=B_U\), the weight differences combine before the positive and negative parts are taken. Multiplying by the density of the data gives the two displayed orientation costs. The location and monotonicity statements follow from the construction.
+\end{proof}
+
+\begin{corollary}[Maximal insertion]\label{cor:maximal}
+When \(z\) is maximal, the change is confined to \(B_D\) and \(R\) in the induced word is at most \(R\) in the uniform word. The total probability of changing \(F\) is
+\[
+ \rho_F=\frac{\E_{Q\otimes Q}
+ [|R_\tau-R_\sigma|\,\ind_{\{\ind_F(\sigma)\ne\ind_F(\tau)\}} I_D(F)]}
+ {2\E_Q W}.
+\]
+Consequently the symmetric margin \([1/3+\rho_F,2/3-\rho_F]\) suffices as well.
+If \(D\) is empty, the coupling is identical.
+\end{corollary}
+\begin{proof}
+Take \(U=\varnothing\) in Theorem~\ref{thm:segments}. The direction of the change in \(R\) follows since \(S=m+1\) is fixed.
+\end{proof}
+
+\section{Prefix domination after deleting a filter}\label{sec:prefixes}
+
+Put \(v(H)=e(H)/|H|!\). For disjoint ideal \(A\) and filter \(B\) of \(P\), we use the self-dual Fishburn inequality of Chan and Pak~\cite[Theorem 3.4]{ChanPak}
+\begin{equation}\label{eq:fishburn}
+ v(P)v(P-A-B)\le v(P-A)v(P-B).
+\end{equation}
+For an order-polytope proof in this case, fix the coordinates on \(P-A-B\). The extension volumes for \(A\) alone and \(B\) alone are increasing and decreasing functions of those coordinates, respectively. Their product bounds the joint extension volume. The uniform order-polytope law is associated by FKG~\cite{FKG}, as follows by approximation on the lattice of isotone grid points. Integrating gives \eqref{eq:fishburn}.
+
+\begin{theorem}[Agreement of prefixes]\label{thm:prefixes}
+Let \(B\) be a filter of size \(t\) in an \(n\)-element poset \(P\), and \(Q=P-B\). For any length-\(k\) prefix \(\omega\) of an extension of \(Q\),
+\[
+ \Prob_P(\text{prefix }\omega)\ge g(k)\Prob_Q(\text{prefix }\omega),
+ \qquad g(k)=\frac{\binom{n-t}{k}}{\binom{n}{k}}\quad(0\le k\le n-t).
+\]
+The two prefix laws at length \(k\) have variation distance at most \(1-g(k)\).
+There is a coupling in which the first \(K\) labels agree, \(K\) is independent of the word of \(Q\), and \(\Prob(K\ge k)=g(k)\).
+The best simultaneous tail among such couplings for \(P,B\) is
+\[
+ h(k)=\min_{\substack{A\text{ ideal of }Q\\ |A|=k}}
+       \frac{e(P-A)e(Q)}{e(P)e(Q-A)}.
+\]
+\end{theorem}
+\begin{proof}
+The labels of \(\omega\) form an ideal \(A\) of \(P\). The two prefix masses are \(e(P-A)/e(P)\) and \(e(Q-A)/e(Q)\). Their ratio is at least \(g(k)\) by \eqref{eq:fishburn} and the factorials. Summing common mass gives the variation bound. If \(P\) is a disjoint union of \(Q,B\), uniform interleavings give equality in the ratio.
+
+For the coupling, ask for mass \(\Prob(K=k)\Prob_Q(\omega)\) from the \(P\)-words with prefix \(\omega\), for each length \(k\). The request of \(\omega\) and all its descendants is \(g(k)\Prob_Q(\omega)\). These sets of words are nested or disjoint, so allocate the requested masses from the longest prefixes to the empty prefix. Each node has sufficient mass. Complete the \(Q\)-word uniformly given \(\omega\) and \(K=k\); this yields the required joint law of \(K\) and the uniform \(Q\)-word.
+
+Any independent tail is bounded above by each prefix ratio at its length. The minimum of the ratios is \(h(k)\) because the ratio depends only on the ideal. A minimizing prefix has an allowed child in \(Q\) of ratio at most the parent's ratio, by summing the child masses in both posets. Thus \(h\) is a tail, and the same allocation attains it.
+\end{proof}
+
+\begin{corollary}[A comparison decided by its first label]\label{cor:prefix-transfer}
+Let \(f\) be the rank in the uniform word of \(Q\).
+For \(F=\{a\prec b\}\) and \(T=\min(f(a),f(b))\),
+\[
+ \E_Q[g(T)\ind_F]\le\Prob_P(F)\le1-\E_Q[g(T)\ind_{F^c}].
+\]
+The same bound holds with \(h\) in place of \(g\).
+\end{corollary}
+\begin{proof}
+The coupled words decide the comparison in the same way when \(K\ge T\). Independence of \(K\) and the \(Q\)-word gives the two guaranteed masses.
+\end{proof}
+
+
+\section{Anchored couplings in order polytopes}\label{sec:polytopes}
+
+The order polytope \(\OP(P)\) consists of the isotone labelings in \([0,1]^P\). Sorting the coordinates of a uniform point gives a uniform extension, since all extension simplices have the same volume. Conditional on such an extension, the sorted coordinates are uniform order statistics.
+
+\begin{lemma}[Grid fibers at fixed differences]\label{lem:grid}
+Let \(a,b\) be distinct and consider isotone labelings with values in \(\{0,\ldots,M\}\), where \(M\ge1\). Write \(H=-T_a\) and \(V_v=T_v-T_a\). For any feasible integers \(s\le t\), one can couple the uniform laws of the fibers \(T_b-T_a=s,t\) so that every coordinate \(H,V_v\) increases by an amount in \([0,t-s]\) from the first fiber to the second.
+\end{lemma}
+\begin{proof}
+In fiber \(d\) the constraints are \(V_a=0,V_b=d\), the relations \(V_v\le V_w\) for \(v\le_P w\), and \(H\le V_v\le H+M\) for all \(v\). Start with \(H=\min(0,d)\) and assign each \(V_v\) the maximum of \(H\) and the coordinates of the marked labels below or equal to \(v\). The two starting configurations are feasible and obey the desired bounds.
+
+Choose a free coordinate uniformly, and in both configurations resample it uniformly in its admissible integer interval using the same quantile. Its interval endpoints are minima or maxima of other coordinates plus fixed offsets. Both endpoints increase by at most \(t-s\). The integer quantile is nondecreasing in each endpoint and commutes with translation, so the coordinate obeys the same bounds after the update.
+
+The marginal updates are reversible under the uniform fiber law and irreducible. To see the latter, express the constraints as \(Y_j\ge Y_i+c_{ij}\), treating the fixed coordinates as vertices with fixed values. The directed graph of tight inequalities has no cycle. Any cycle would go through \(H\), with total offset \(-M\); all other edges follow the poset. For two feasible configurations \(Y\ge Y'\) coordinatewise, if a coordinate that must decrease is blocked by a tight incoming edge, its predecessor must also decrease. Following tight edges therefore finds a coordinate that can decrease by one. Iteration connects \(Y\) to \(Y'\). Two arbitrary configurations can be connected through their coordinatewise minimum, which satisfies the same constraints. Ces\`aro averages of the coupled finite chain yield uniform marginals and preserve the bounds.
+\end{proof}
+
+\subsection{Contraction of a comparable interval}
+
+Suppose \(a<_P b\). Identify \(I=[a,b]\) with a single label \(m_I\), and let \(Q\) be the resulting order after transitive closure. This order is well-defined, because an exterior label on a cycle through \(m_I\) would lie between \(a\) and \(b\).
+
+\begin{theorem}[Interval contraction]\label{thm:contraction}
+There is a coupling of the uniform points \(T\in\OP(P)\) and \(S\in\OP(Q)\) with
+\[
+ T_a\le S_{m_I}\le T_b,\qquad
+ T_v-T_b\le S_v-S_{m_I}\le T_v-T_a\quad (v\notin I).
+\]
+In the induced linear extensions, the exterior labels following \(m_I\) contain all those following \(b\) and are contained in those following \(a\).
+\end{theorem}
+\begin{proof}
+On the grid, sample \(d=T_b-T_a\) from its law in a uniform isotone labeling. Couple its fiber to fiber zero by Lemma~\ref{lem:grid}. Fiber zero has all labels in \(I\) equal and is exactly the grid law of \(Q\). The inequalities for \(H,V_v\) give the two displayed bounds. Divide by the grid size and take a weak limit. Riemann sums give the uniform marginal laws on both order polytopes, and the coordinate inequalities are closed. Sorting gives the stated inclusions almost surely.
+\end{proof}
+
+\begin{corollary}[Comparisons under contraction]\label{cor:contraction}
+For an exterior \(v\),
+\[
+ \Prob_P(b\prec v)\le\Prob_Q(m_I\prec v)\le\Prob_P(a\prec v).
+\]
+If \(P\) has no balanced pair but \(m_I,v\) are balanced in \(Q\), then \(\Prob_P(a\prec v\prec b)>1/3\).
+For exterior \(u,v\), changing \(u\prec v\) to \(v\prec u\) in the coupling requires \(0<T_v-T_u\le T_b-T_a\), with the symmetric requirement for the reverse change.
+\end{corollary}
+\begin{proof}
+If the middle probability is balanced, the outer two probabilities lie strictly below \(1/3\) and above \(2/3\), respectively. Their difference is the probability of the event stated. The condition for exterior pairs follows by subtracting the two coupled inequalities, which bounds the change in \(T_v-T_u\) by \(T_b-T_a\) in absolute value.
+\end{proof}
+
+There is an exact rational expression for the exterior cost. Conditional on an extension with \(u\prec v\), the relevant coordinate gaps are sums of independent exponential spacings divided by their common total. Cancel their overlap and let \(r,s\) be the numbers of remaining spacings in the gaps from \(u\) to \(v\) and \(a\) to \(b\). The conditional probability \(T_v-T_u\le T_b-T_a\) is
+\[
+ 2^{-(r+s-1)}\sum_{j=r}^{r+s-1}\binom{r+s-1}{j}\qquad(r,s>0).
+\]
+Indeed, in a merged pair of unit-rate Poisson processes the \(r\)-th arrival of the first comes before the \(s\)-th of the second precisely when at least \(r\) of the first \(r+s-1\) arrivals come from the first process. The cases \(r=0\) and \(s=0<r\) have probabilities one and zero.
+
+\subsection{Reinsertion at a signed coordinate difference}
+
+Return to \(Q=P-z\), of size \(m\). Let \(\Lambda\) be the length of the legal coordinate interval for \(z\) in a uniform point \(T\) of \(\OP(Q)\). Its lower endpoint is the maximum over \(D\) or zero, and its upper endpoint is the minimum over \(U\) or one.
+
+\begin{theorem}[Lipschitz coupling of reinsertion lengths]\label{thm:lipschitz}
+Let \(a,b\) be incomparable in \(Q\), and \(G=T_b-T_a\). For \(s,t\in(-1,1)\), the laws of \(\Lambda\) in the two fibers \(G=s,t\) admit a coupling with
+\[
+ |\Lambda_s-\Lambda_t|\le |s-t|.
+\]
+In particular, \(M(t)=\E[\Lambda\mid G=t]\) has a \(1\)-Lipschitz version. The constant one is sharp.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:grid} with nearby grid differences and pass to a weak limit in the anchored coordinates. Each fiber for \(-1<t<1\) has positive volume in its free coordinates. For \(t\ne0\) this follows by assigning two distinct interior values at the prescribed difference in an extension of the appropriate orientation. At zero take an extension with \(a,b\) consecutive and give just those two coordinates the same value. The moving boundary inequalities are affine, and their boundaries in the free coordinates have measure zero or are redundant constraints on the fixed labels. Riemann sums in the free coordinates therefore converge to the uniform fiber laws, including for nonrational differences. Given \(s\le t\), the endpoints of the legal interval relative to \(T_a\) are maxima or minima of the coupled \(V_v\), with \(H,H+1\) for empty bounds. Both endpoints increase in \([0,t-s]\), so the change of their difference has absolute value at most \(t-s\).
+
+For sharpness let \(a\) be isolated and let \(b\) start a disjoint chain of length \(r+1\). Add \(z\) above \(a\), incomparable with the chain. For fixed \(t<0\), the law of \(T_b\) in the fiber has density proportional to \((1-T_b)^r\) on \([0,1+t]\); hence \(T_b\to0\) in mean as \(r\to\infty\). Since \(\Lambda=1+t-T_b\), the difference in fiber means at two fixed negative differences tends to the distance between them.
+\end{proof}
+
+\begin{corollary}[Transfer by rank separation and adjacency]\label{cor:adjacency}
+Let \(F=\{a\prec b\}\), \(q=\Prob_Q(F)\), and let \(d_+,d_-\) be the conditional mean rank separations in \(Q\) for \(F,F^c\). Write \(c_P,c_Q\) for the masses of the consecutive block \((a,b)\). Then
+\[
+ \begin{aligned}
+ |\Prob_P(F)-q|&\le \frac{q(1-q)}{\E_Q W}(d_++d_-),\\
+ \left|\frac{\Prob_P(F)}q-\frac{m+1}{m}\frac{c_P}{c_Q}\right|
+ &\le\frac{d_+}{\E_Q W}.
+ \end{aligned}
+\]
+The second inequality also holds for \(F^c\) with \(1-q,d_-\).
+\end{corollary}
+\begin{proof}
+Integrating the coordinate of \(z\) yields density \(\Lambda/\E\Lambda\) on \(\OP(Q)\). Within each extension simplex, the mean of each spacing is \(1/(m+1)\); thus \(\E\Lambda=\E_Q W/(m+1)\) and the conditional means of \(|G|\) are \(d_\pm/(m+1)\). The Lipschitz bound controls the difference of the two conditional means of \(\Lambda\) by the sum of those two mean absolute gaps. Use the density formula to obtain the first inequality.
+
+At \(G=0\), identifying \(a,b\) is acyclic by their incomparability. If \(P',Q'\) are the two quotient posets, \(M(0)=e(P')/(m\,e(Q'))\) by their volume ratio. Their extensions lift to those containing the block \((a,b)\), so \(M(0)/\E\Lambda=(m+1)c_P/(m c_Q)\). Bounding the difference between \(M(0)\) and the conditional mean on \(F\) gives the second inequality. The two orientations of a consecutive incomparable block are equinumerous.
+\end{proof}
+
+\begin{corollary}[Optimal interval from the Lipschitz profile]\label{cor:envelopes}
+Put \(c=M(0)\), \(\lambda_0=\E\Lambda\), and
+\[
+ A_\pm=\E[(c-|G|)_+\mid \pm G>0],\qquad
+ B_\pm=\E[\min(1,c+|G|)\mid \pm G>0].
+\]
+Then \(\Prob_P(F)\) belongs to the interval
+\[
+ \left[
+   \max\left(\frac{qA_+}{\lambda_0},1-\frac{(1-q)B_-}{\lambda_0}\right),
+   \min\left(\frac{qB_+}{\lambda_0},1-\frac{(1-q)A_-}{\lambda_0}\right)
+ \right].
+\]
+This is the sharp interval given the law of \(G\), the mean \(\lambda_0\), the center value \(c\), and the requirement that the profile be \(1\)-Lipschitz with values in \([0,1]\).
+\end{corollary}
+\begin{proof}
+The two envelopes bound every admissible profile. On each half-interval a convex combination of the two envelopes attains any conditional mean between their means. The two combinations can be chosen independently since both agree at zero and the glued function remains \(1\)-Lipschitz. Intersecting the two intervals of conditional means with the total-mean constraint gives the claim.
+\end{proof}
+
+These quantities can be calculated by rational integration. Given a word of \(Q\) with rank separation \(k\), \(|G|\) has the beta density \(m\binom{m-1}{k-1}t^{k-1}(1-t)^{m-k}\). If \(h\) of the \(W\) legal spacings lie between the two labels, the conditional mean of \(\Lambda\) at \(|G|=t\) in that simplex is
+\[
+ \frac hk t+\frac{W-h}{m+1-k}(1-t).
+\]
+This follows from exchangeability of the spacings in the two sets. The fiber mean is obtained by weighting by the beta densities within the orientation. For the envelopes, integrate the positive parts against the beta densities, using the rational endpoints \(c,1-c\). In particular, the lower envelope for a rank gap \(k\) has expectation
+\[
+ m\binom{m-1}{k-1}
+ \sum_{j=0}^{m-k}(-1)^j\binom{m-k}{j}\frac{c^{k+j+1}}{(k+j)(k+j+1)}.
+\]
+
+\section{Ideal cuts and promotion}\label{sec:promotion}
+
+Fix an ideal \(J\subseteq P\), and write \(K=P\setminus J\). Its reductions consist of contracting a cover \(a\lessdot b\) with \(a\in J,b\in K\), deleting a minimal label of \(P\) in \(K\), or deleting a maximal label of \(P\) in \(J\). Denote the reduced poset by \(P_e\) and the corresponding lifted words by the words of \(P\) with that consecutive cover, initial minimum, or final maximum, respectively.
+
+\begin{theorem}[Coupling associated with an ideal cut]\label{thm:cut}
+There is a bijection from \(\LE(P)\) to the disjoint union of the \(\LE(P_e)\). The lift of its output retains the internal orders of \(J,K\) and can only gain inversions of \(K\) before \(J\). For \(u\in J,v\in K\), \(u\parallel v\), it gains \(v\prec u\) with probability \(c_{uv}\), the uniform mass of the block \((u,v)\). Thus if \(p_e(F)\) is the lifted probability of \(F=\{v\prec u\}\), then
+\[
+ \sum_e\frac{e(P_e)}{e(P)}p_e(F)=\Prob_P(F)+c_{uv}.
+\]
+For a comparison internal to one side the same mixture equals \(\Prob_P(F)\).
+\end{theorem}
+\begin{proof}
+Let \(\tau_k\) swap the labels in positions \(k,k+1\) when they are incomparable and on opposite sides, and do nothing otherwise. These involutions are applied in increasing order of \(k\). The label currently in position \(k\) is active. It remains active if a swap moves it to the right, and otherwise the label on its right takes over. An active label in \(K\) cannot hand over to one in \(J\), since that pair must be incomparable and hence swaps.
+
+Stop at once if the initial label is in \(K\), at the first comparable pair from \(J\) to \(K\), or at the end if activity remains in \(J\). These cases give the initial deletion, the contraction of the consecutive cover, and the final deletion. Before stopping, the only swaps move a label of \(K\) left across \(J\). For the inverse, lift the reduced word, then undo the earlier involutions, the number of which is determined by the position of the cover or boundary. The reconstructed run cannot stop earlier, since that would have moved the activity permanently into \(K\). This proves the bijection.
+
+For the gain of \(v\prec u\), a swap at step \(k\) is counted precisely when that pair is \((u,v)\) just before step \(k\) of the full unstopped run. Activity is then in \(J\), so the stopped run also reaches that step. Each pre-step word is uniform by the involutions. The pair swaps at most once in the stopped run, so summing over \(k\) gives \(c_{uv}\).
+\end{proof}
+
+Ordinary Sch\"utzenberger promotion~\cite{Promotion} sweeps in the same order, allowing all incomparable adjacent swaps. Its active labels form a saturated chain. We include the edges from a sentinel \(\bot\) to the initial minimum and from the final maximum to a sentinel \(\top\).
+
+\begin{theorem}[A single promotion chain for all cuts]\label{thm:promotion}
+Starting from a uniform extension, at every ideal \(J\) the joint law of the crossing edge \(e\) and the word at the crossing is the lifted mixture of Theorem~\ref{thm:cut}, with weights \(e(P_e)/e(P)\).
+
+The chance that the chain visits \(z\) is \(r_z=e(P-z)/e(P)\). At the visit, \(z\) moves from its first legal slot to its last. Conditional on the visit, its deletion from the arrival and departure words gives the same uniform word of \(P-z\).
+\end{theorem}
+\begin{proof}
+Comparable adjacent pairs transfer activity and are covers. For each cover, a fixed word containing its block is observed at the single step determined by the block's position, with mass \(1/e(P)\) by the involutions. The initial and final words are uniform, so this counting also holds for the sentinel edges. The chain crosses each ideal once, and the crossing words for \(e\) are exactly the lifts of \(P_e\).
+
+At the arrival at \(z\), the preceding label that handed over to \(z\) is its last predecessor, or \(z\) is first. Activity then moves \(z\) past the following incomparable labels up to the first successor or end. The arrival words are exactly the lifts using the first legal slot, each with mass \(1/e(P)\) by the incoming-edge count. Deleting \(z\) is a bijection to \(\LE(P-z)\) and is unchanged through its active moves.
+\end{proof}
+
+\begin{corollary}[Moving the cut]\label{cor:cut-motion}
+Let \(z\) be minimal in \(P\setminus J\) and \(J'=J+z\). If \(\mu_J\) is the distribution at the crossing of \(J\), then for every function \(g\) on extensions,
+\[
+ \E_{\mu_{J'}}g-\E_{\mu_J}g
+ = r_z\,\E_{P-z}\bigl[g(\tau^{+z})-g(\tau^{-z})\bigr],
+\]
+where the superscripts insert \(z\) at the last and first legal slots. The restriction of \(\mu_J\) to a set \(S_0\) depends on \(J\) only through \(J\cap S_0\).
+\end{corollary}
+\begin{proof}
+A chain avoiding \(z\) crosses both cuts on the same edge. Otherwise the two crossings are the arrival and departure of \(z\). Apply Theorem~\ref{thm:promotion}. To compare ideals with the same intersection with \(S_0\), extend their common intersection by elements outside \(S_0\) one at a time.
+\end{proof}
+
+\begin{corollary}[Conditioning on a visit]\label{cor:visit}
+For an incomparable \(x,y\ne z\), if neither is below \(z\), the probability of \(x\prec y\) in \(P-z\) equals its probability in the initial extension conditional on visiting \(z\). If neither is above \(z\), the corresponding statement holds for the final word. At least one of the conditions holds.
+\end{corollary}
+\begin{proof}
+Before the visit, only active labels below \(z\) have been moved. After the visit, only labels above \(z\) move. Neither operation changes the comparison in the stated cases. If both conditions failed, one endpoint would be below \(z\) and one above, contradicting incomparability.
+\end{proof}
+
+Figure~\ref{fig:promotion} shows the change between arrival and departure in
+one visit of an interior label.
+
+\begin{figure}[htbp]
+\centering
+\[
+ \begin{array}{c@{\quad}c@{\quad}c}
+ \text{word of }Q & \text{arrival at }z & \text{departure from }z\\[2pt]
+ a\ b\ c & a\ \boxed{z}\ b\ c &
+ a\ b\ \boxed{z}\ c\\[4pt]
+ \text{slot indices} & R=1 & S-1=2
+ \end{array}
+\]
+\caption{Promotion moves the active \(z\) from the first to the last legal slot.
+Here \(a<_P z<_P c\) and \(b\) is isolated. The two boxed positions project to
+the same word \(a\,b\,c\) of \(Q=P-z\). At the departure, activity passes to \(c\).
+The figure uses the number of preceding labels in \(Q\) to index the slots.}
+\label{fig:promotion}
+\end{figure}
+
+\subsection{Which insertion slots are selected}
+
+For a word \(\tau\) of \(Q=P-z\), use \(D,R,S,W\) as in Section~\ref{sec:slots}. In the original positions of \(\tau\), let \(t\) be the position of the first active label outside \(D\) in ordinary promotion of \(Q\). Let \(t_D\) be the position of the first exterior label to stop the restricted sweep at the cut \(D\) of \(Q\). An initial stop has position one. If there is no such label, use \(m+1\).
+
+\begin{proposition}[Selected slots]\label{prop:selection}
+For \(R\le k<S\), ordinary promotion of the lift with \(z\) in slot \(k\) visits \(z\) exactly when \(k<t\). The restricted sweep at \(D\) in \(P\) stops at entry to \(z\) exactly when \(k<t_D\). The numbers of selected slots are
+\[
+ A_z=(t-R)_+,\qquad A_z^D=(t_D-R)_+.
+\]
+Under uniform \(\tau\), the conditional mean of \(A_z\) given the exterior word \(\tau|_{Q\setminus D}\) is one. The conditional mean of \(A_z^D\) given the two internal orders \(\Gamma\) is also one. For an event \(F\) increasing in the inversions of \(Q\setminus D\) before \(D\) at fixed \(\Gamma\),
+\(\Cov_Q(A_z^D,\ind_F\mid\Gamma)\le0\).
+\end{proposition}
+\begin{proof}
+The sweeps encounter the input labels in order. The ordinary active labels within \(D\) are an initial part of the active chain. If \(z\) is inserted before the first active exterior label, it takes activity, since the current active label is in \(D\) or \(z\) is first. Inserting later cannot bring activity back to a predecessor of \(z\). In the restricted sweep, putting \(z\) before the first exterior stop makes that sweep stop at \(z\). A successor of \(z\) is above all of \(D\), so \(t,t_D\le S\). These facts give the slot counts.
+
+The selected lifts map bijectively to the words with \(z\) in its first legal slot by stopping at its arrival. For ordinary promotion this preserves the exterior word, since the active moves before \(z\) belong to \(D\). For the restricted sweep it preserves both internal words and adds transversal inversions. On deleting \(z\) the output in each case is uniform on \(Q\), while the input has density proportional to the number of selected slots. Conditioning on the preserved words proves the mean identities, and monotonicity of \(F\) in the restricted case gives the covariance bound.
+\end{proof}
+
+\begin{theorem}[Remaining slots]\label{thm:remaining}
+Put \(L=W-1\), \(B=W-A_z\), and \(B_D=W-A_z^D\).
+Under uniform \(\tau\), \(B\) has the same law as \(L\) given \(S\) and \(\tau|_{Q\setminus D}\). Likewise \(B_D\) has the same law as \(L\) given \(S,\Gamma\). For any increasing \(F\) as in Proposition~\ref{prop:selection} and \(j\ge1\),
+\[
+ \Prob_Q(F,\ B_D\ge j\mid S,\Gamma)
+ \ge \Prob_Q(F,\ L\ge j\mid S,\Gamma).
+\]
+In particular the geometric integrated-tail bounds for \(L\) apply unconditionally to both remaining-slot counts.
+\end{theorem}
+\begin{proof}
+Fix a slot \(k\) and the words and position \(S\) on which we condition. Among lifts with \(z\) in slot \(k\), the arrival bijection of Proposition~\ref{prop:selection} maps the selected lifts to the lifts in which \(k\) is the first legal slot. It preserves \(k\) and the entire suffix after \(z\), so in particular it preserves \(S\); it also preserves the required internal words. In the restricted sweep the image has at least as many occurrences of \(F\) as the domain.
+
+The complements in the family of legal lifts at \(k\) therefore have the same size, with at least as many occurrences of \(F\) in the rejected lifts as in the lifts with \(k\) legal and not first. By Proposition~\ref{prop:selection}, rejected slots form a suffix of the legal interval. Take \(k=S-j\) to read these two complementary events as \(B\ge j\) (or \(B_D\ge j\)) and \(L\ge j\), respectively. Each reduced word has at most one lift at \(k\), giving the conditional assertions. The unconditional bound follows from Theorem~\ref{thm:slots}.
+\end{proof}
+
+
+\section{Removing both extremes and reinserting a maximal label}\label{sec:extremes}
+
+Let \(x\) be minimal and \(z\) maximal, with \(x\ne z\). In a word of \(Q=P-\{x,z\}\) of size \(m\), let \(h\) be the slot before the first successor of \(x\) (or \(m\)), and \(r\) the slot after the last predecessor of \(z\) (or zero).
+
+\begin{proposition}[The density of two insertions]\label{prop:two}
+With \(o=(h-r+1)_+\), the number of lifts of the word to \(P\) is
+\[
+ (h+1)(m-r+1)+
+ \begin{cases}
+  o,&x\parallel_P z,\\
+  -\binom{o}{2},&x<_P z.
+ \end{cases}
+\]
+If \(x\parallel_P z\), the variation distance from the law with product weights \((h+1)(m-r+1)\) is at most \(\Prob_P(z\text{ is immediately before }x)\). If \(x<_P u<_P z\) for any \(u\), the product weights are exact.
+\end{proposition}
+\begin{proof}
+Choose the two slots independently within their allowed intervals and count \(x,z\) in that order in a common slot. For incomparable extremes there is one more order per common slot. The product-weight law conditions on excluding just these extra extensions. For comparable extremes, remove placements of \(z\) in a strictly earlier slot than \(x\); both slots must be in the overlap, giving \(\binom{o}{2}\) pairs. An intermediate label enforces \(h<r\).
+\end{proof}
+
+\begin{corollary}[Comparison bounds from the four posets]\label{cor:four}
+Let \(F\) orient an incomparable pair of \(Q\), write \(p_H=\Prob_H(F)\) for each of the four posets, and let \(n=|P|\). With
+\[
+ \gamma=\frac{n\,e(P-x)e(P-z)}{(n-1)e(P)e(Q)},
+\]
+one has
+\[
+ 1-\gamma\frac{(1-p_{P-x})(1-p_{P-z})}{1-p_Q}
+ \le p_P\le \gamma\frac{p_{P-x}p_{P-z}}{p_Q}.
+\]
+\end{corollary}
+\begin{proof}
+Impose \(F\) as a comparison and apply \eqref{eq:fishburn} with \(A=\{x\}\), \(B=\{z\}\) to the resulting order. Imposing \(F\) commutes with deleting those extreme labels since neither can be an intermediate label on a path of comparisons. The extension counts of the four refined orders are \(e(H)p_H\). Substituting these counts gives the upper bound. Use \(F^c\) for the other bound.
+\end{proof}
+
+\begin{theorem}[Ordinal cuts after deleting opposite extremes]\label{thm:double-cut}
+Suppose \(\Prob_P(x\prec u)>1/2\) and \(\Prob_P(u\prec z)>1/2\) for every \(u\in Q\). Every ordinal sum \(Q=A\oplus B\) with both factors nonempty extends to \(P=(A+x)\oplus(B+z)\). The strict threshold \(1/2\) is sharp.
+
+In a smallest counterexample to the \(1/3\)--\(2/3\) conjecture, the incomparability graph stays connected after deleting the first and last labels of the majority order.
+\end{theorem}
+\begin{proof}
+If \(x\) has a successor in \(A\) and \(z\) a predecessor in \(B\), transitivity extends the cut. For the other cases, fix a word of \(Q\) and put \(a=|A|\). If \(x\) lacks a successor in \(A\) while \(z\) has a predecessor in \(B\), then \(h\ge a\) and \(r>a\). For each chosen slot of \(z\), the slots \(0,\ldots,a\) of \(x\) are legal. The fraction of \(A\) before \(x\) averages \(1/2\) on these slots and is one in every other placement. Averaging over all lifts yields a contradiction. The dual case is identical with the roles reversed.
+
+If both relations are absent, \(r\le a\le h\). All placements with \(0\le i\le a\le j\le m\) are legal, where \(i,j\) are the slots of \(x,z\) and \(x\) is placed before \(z\) in a shared slot. Over this rectangle, the fraction of \(A\) before \(x\) plus the fraction of \(B\) after \(z\) has mean one. Outside the rectangle, at least one summand is one. This includes the reversed placement at shared slot \(a\) when the extremes are incomparable. The uniform mean of the sum is therefore at least one, contradicting the two strict majorities. Sharpness follows from two disjoint two-element chains \(x<z\) and \(u<v\), for which the worst adverse probability at either end is \(1/2\), but deletion gives a cut that does not extend.
+
+In a counterexample all comparisons have a strict majority above \(2/3\). Any directed triangle of these majorities would require its three opposite events to cover all words, with sum of masses less than one. Thus the majorities form a total order. A smallest counterexample is ordinally indecomposable because an ordinal factor has a uniform marginal law. Its majority extremes satisfy the hypotheses. A disconnected incomparability graph is equivalent to a nontrivial ordinal sum: relations between components are uniform in direction, as a direction change along an incomparability edge would contradict transitivity. Therefore the deletion leaves a connected graph.
+\end{proof}
+
+\begin{theorem}[Approximate symmetry under maximal insertion]\label{thm:symmetry}
+Let \(z\) be maximal, \(D\) its strict predecessor ideal, and \(\sigma\ne1\) an automorphism of \(Q=P-z\). Set \(T=\sigma^{-1}(D)\setminus D\). If
+\[
+ \epsilon=\Prob_P(z\prec u\text{ for some }u\in T)\le1/3,
+\]
+then a pair of \(Q\) is balanced in \(P\). If \(\Prob_P(z\prec u)<1/3\) for every \(u\), it suffices that \(T\) be empty or have a greatest element. If no pair of \(Q\) is balanced in \(P\), then for every such \(\sigma\),
+\[
+ \prod_{u\in\max(T)}(1-\Prob_P(z\prec u))<2/3.
+\]
+\end{theorem}
+\begin{proof}
+Apply \(\sigma\) to the labels of each word, fixing \(z\). An extension fails to remain valid exactly on the event defining \(\epsilon\). The image and original laws are uniform on equally large supports, with variation distance \(\epsilon\). Thus each comparison and its image have probabilities differing by at most \(\epsilon\). With no balanced pair in \(Q\), its strict majorities in \(P\) form a total order, by the directed triangle argument. Probabilities on opposite sides of its majority threshold differ by more than \(1/3\). Hence if \(\epsilon\le1/3\), \(\sigma\) would preserve that order and be trivial.
+
+Only maximal elements of \(T\) are needed in the union. Shepp's association~\cite{Shepp} for the comparisons \(u\prec z\) gives \(1-\epsilon\) at least the displayed product. The required strict bound follows from \(\epsilon>1/3\).
+\end{proof}
+
+\section{Exact examples}\label{sec:examples}
+
+We specify small posets by arrays of predecessor masks. In \((m_0,\ldots,m_{n-1})\), bit \(i\) of \(m_j\) indicates \(i<_P j\). The masks encode the transitive relation. In Table~\ref{tab:witnesses}, \(z\) is deleted unless a different reduction is stated. The entries are exact probabilities, with a displayed fraction referring to the orientation as written. The verifier reconstructs each extension set and checks the entries.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c l l@{}}
+\(n\)&Predecessor masks&Limit illustrated\\ \hline
+4 & \((0,0,1,3)\) & Contraction can force an exterior comparison.\\
+4 & \((0,0,1,5)\) & Directional margins can certify at the threshold.\\
+5 & \((0,0,0,3,15)\) & Filter prefix bound can fail at an interior deletion.\\
+5 & \((0,0,1,1,7)\) & Two insertions can lose a pair preserved by each alone.\\
+6 & \((0,0,1,1,3,31)\) & Slot masses can fail log-concavity.\\
+7 & \((0,0,2,6,3,19,31)\) & Interior insertion can lose all reduced balanced pairs.\\
+7 & \((0,0,1,5,5,15,47)\) & Two extreme insertions can lose all such pairs.\\
+10 & \((0,0,2,2,2,19,51,115,243,15)\) & Transversal monotonicity can fail after mixing.
+\end{tabular}
+\caption{Exact witnesses for the limits of comparison transfer.}
+\label{tab:witnesses}
+\end{table}
+
+\paragraph{Exterior order under contraction.}
+In the first row, contract \([0,3]=\{0,3\}\). The quotient forces \(1<m_I<2\), whereas \(2\prec1\) in one of the five extensions of \(P\). A coupling must change the exterior comparison with probability \(1/5\). Four labels are necessary to have two exterior labels at a nontrivial interval.
+
+\paragraph{Directional margins.}
+In the second row, \(z=3\) and \(F=\{1\prec2\}\) have \(\Prob_Q(F)=2/3\), \(\rho_F^+=0,\rho_F^-=1/6\). The directional criterion applies, while every balanced pair of \(Q\) fails the symmetric criterion. With fewer labels, a maximal \(z\) with all adverse probabilities below \(1/3\) cannot change a balanced comparison: the only nonchain reduced order of size two is an antichain, and an incomparable label to \(z\) then has adverse probability at least \(1/3\).
+
+\paragraph{Filter and interior deletion.}
+In the third row, \(z=3\) has just one incomparable label, \(2\), and \(\Prob_P(z\prec2)=1/4\). The probability of prefix \((2)\) is \(1/4\) in \(P\) and \(1/3\) in \(Q\), giving ratio \(3/4<1-1/5\). Without the condition on adverse probabilities, the interior deletion of \(z=2\) in \((0,0,1,7)\) gives a four-label witness: prefix \((1)\) has masses \(1/3,1/2\). The verifier checks minimality for both versions. Four labels are sufficient to exceed the risk allowance derived from the filter formula and are necessary even to have an interior label incomparable with a remaining label.
+
+\paragraph{Two ends.}
+In row four, take \(x=0,z=4\). The event \(F=\{1\prec3\}\) has masses \(1/2,5/8,5/8,8/11\) in \(Q,P-x,P-z,P\), respectively. The extension counts are \(6,8,8,11\). Both worst adverse probabilities are \(3/11\), and \(0<_P2<_P4\), so the density correction in Proposition~\ref{prop:two} vanishes. The unnormalized ratio \(e(P)e(Q)/(e(P-x)e(P-z))=33/32\) explains the use of factorials in \eqref{eq:fishburn}. Five labels are necessary for the comparison loss under these strong majorities.
+
+In row seven, take \(x=0,z=6\). The worst adverse probabilities are \(2/9\) at both ends, and the extension counts are \(11,14,14,18\). The two balanced pairs of \(Q\), oriented as \(1\prec3\) and \(3\prec4\), have probabilities \(7/11\) in \(Q\) and \(13/18\) in \(P\). In \(P\) the balanced orientations are \(1\prec2\) and \(4\prec5\), with masses \(4/9\) and \(5/9\). The four-poset bounds for these orientations are, respectively, \([19/54,14/27]\) and \([13/27,35/54]\), with \(\gamma=343/297\). The census through six labels verifies minimality for total loss under the two strong majorities.
+
+\paragraph{Slot masses.}
+In row five, \(z=4\) is interior. The slot counts \(1,2,3\) occur with multiplicities \(2,2,4\) in \(Q\), so the central mass fails log-concavity. The integrated-tail numerators are \(18,10,4,0\). The verifier checks that six is minimal for an interior label.
+
+\paragraph{Interior insertion.}
+In row six, \(z=4\). Its only two incomparable neighbors are \(2,3\), with \(\Prob_P(2\prec4)=17/25\) and \(\Prob_P(3\prec4)=8/25\). The only balanced pairs in \(Q\) are \(0\prec2\) and \(3\prec5\), both with probability \(8/13\); both rise to \(18/25\) in \(P\). The balanced pairs of \(P\) are instead \(0\prec1\) and \(5\prec6\), of masses \(9/25,16/25\). The verifier excludes smaller witnesses with all comparisons involving \(z\) strictly outside the balance interval.
+
+\paragraph{Adjoining a maximum and transverse signs.}
+If the internal orders of \(D\) and \(Q\setminus D\) are fixed, interleavings can be written as the nondecreasing list of numbers of \(D\)-labels before successive exterior labels. The admissible lists form a finite lattice under coordinatewise minimum and maximum. The slot count \(W\) is increasing on this lattice, as is \(F=\{x\prec y\}\) for \(x\in D,y\notin D\). FKG for its uniform law gives \(\Cov(W,\ind_F)\ge0\) in each such fiber. The sign need not survive mixing. In row eight, \(z=9\), \(D=\{0,1,2,3\}\), and \(Q\setminus D\) is the chain \(4<5<6<7<8\). For \(F=\{0\prec4\}\) the probability falls from \(7/11\) to \(139/219\), a decrease of \(4/2409\). Ten is minimal with a chain outside \(D\).
+
+For the last minimality check, an exterior chain with one label \(y\) has
+\(W=1+\ind_{\{D\text{ precedes }y\}}\), giving the required nonnegative
+covariance. With two or more exterior labels and \(|P|\le9\), one has
+\(|D|\le6\). The verifier enumerates predecessor ideals \(D\) up to
+isomorphism and all nested lists of ideals of \(D\) that are predecessors
+of successive exterior labels. A suffix above all of \(D\) is an ordinal
+factor of \(Q\) and contributes a constant to the weight. Its own
+comparisons from \(D\) are deterministic, so such suffixes can be dropped
+in the sign check. The total lift count is the sum of the extension counts
+with each exterior suffix removed, including the empty suffix, since
+\(W\) is one plus the length of the exterior suffix. Forcing \(x\prec y\)
+joins the inclusive ideal of \(x\) to the predecessor ideals of \(y\) and
+its successors in the exterior chain. The two probabilities are compared
+by integer cross-multiplication.
+
+\paragraph{A certificate from the Lipschitz envelopes.}
+For \((0,0,0,1,6,11)\) and \(z=4\), use \(F=\{1\prec2\}\). The histogram bound for the larger orientation of a best-balanced pair in \(Q\) is \(24/35>2/3\). The linear bound in Corollary~\ref{cor:adjacency} gives lower mass \(58/175<1/3\) to \(F^c\). In contrast, the two lower masses from the envelopes are \(229311/546875\) and \(26622/78125\), both exceeding \(1/3\). Direct counting gives \(\Prob_P(F)=19/35\).
+
+\paragraph{A cut mixture can certify more than its components.}
+Take a four-element chain \(u<a<b<c\) and an isolated \(v\), and cut at \(J=\{u\}\). For \(F=\{v\prec u\}\), the original probability is \(1/5\) and the mixture probability \(2/5\). The two reductions have weights \(4/5,1/5\) and respective probabilities \(1/4,1\). This verifies that a balanced mixture value need not occur in any component. The exact verifier also checks the promotion move in Figure~\ref{fig:promotion}.
+
+\begin{thebibliography}{9}
+\bibitem{ChanPak} S.~H.~Chan and I.~Pak,
+\emph{Multivariate correlation inequalities for \(P\)-partitions},
+Pacific J. Math. \textbf{323} (2023), 223--252.
+\href{https://doi.org/10.2140/pjm.2023.323.223}{doi:10.2140/pjm.2023.323.223}.
+
+\bibitem{Fathi} K.~Fathi,
+\emph{Gold certificates and balanced pairs: selection, conditional
+inequalities, and the one-third--two-thirds conjecture}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.23933091}{doi:10.5281/zenodo.23933091}.
+
+\bibitem{FKG} C.~M.~Fortuin, P.~W.~Kasteleyn, and J.~Ginibre,
+\emph{Correlation inequalities on some partially ordered sets},
+Comm. Math. Phys. \textbf{22} (1971), 89--103.
+\href{https://doi.org/10.1007/BF01651330}{doi:10.1007/BF01651330}.
+
+\bibitem{KS} J.~Kahn and M.~Saks,
+\emph{Balancing poset extensions}, Order \textbf{1} (1984), 113--126.
+\newline\href{https://doi.org/10.1007/BF00565647}{doi:10.1007/BF00565647}.
+
+\bibitem{Shepp} L.~A.~Shepp,
+\emph{The XYZ conjecture and the FKG inequality},
+Ann. Probab. \textbf{10} (1982), 824--827.
+\href{https://doi.org/10.1214/aop/1176993791}{doi:10.1214/aop/1176993791}.
+
+\bibitem{Promotion} R.~P.~Stanley,
+\emph{Promotion and evacuation}, Electron. J. Combin. \textbf{16}(2)
+(2009), \#R9.
+\newline\href{https://doi.org/10.37236/75}{doi:10.37236/75}.
+
+\bibitem{Virtanen} J.~T.~Virtanen,
+\emph{An inclusion coupling of prefix laws and the Chan--Pak rank inequality
+for all finite posets}, \href{https://arxiv.org/abs/2610.25227}{arXiv:2610.25227} (2026).
+\end{thebibliography}
+\end{document}
+
