@@ -1,0 +1,649 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title{An explicit improvement of the Brightwell--Felsner--Trotter bound}
+\author{Andres Aguilera\\
+\small Independent Researcher\\
+\small\href{https://orcid.org/0009-0006-3160-0684}{ORCID 0009-0006-3160-0684}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\delta(P)\) be the balance constant of a finite poset \(P\) under the uniform law on its linear extensions. We prove that every finite poset that is not a chain satisfies
+\[
+  \delta(P)>\frac{5-\sqrt5}{10}+530\cdot10^{-6}>0.2769232.
+\]
+We bound the probability of inversions that cross a cut in the order of expected ranks. Long permutation blocks are controlled by descents, and short gaps are controlled by rank-gap log-concavity and the Shepp correlation inequality. At a cut of maximum expected inversion count, a cancellation bounds the sum of the resulting exponential estimates. A standalone rational verifier checks the finite numerical certificates in the proof.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(P\) be a finite partially ordered set of size \(n\), and let \(f:P\to[n]\) be a uniformly chosen linear extension, viewed as its rank function. For distinct \(x,y\), write \(x\prec_f y\) when \(f(x)<f(y)\), and let
+\[
+ \delta(P)=\max_{x\ne y}\min\bigl\{\Prob(x\prec_f y),\Prob(y\prec_f x)\bigr\}.
+\]
+The \(1/3\)--\(2/3\) conjecture asserts that \(\delta(P)\ge 1/3\) whenever \(P\) is not a chain. Kahn and Saks~\cite{KS} proved a uniform bound of \(3/11\). Brightwell, Felsner and Trotter~\cite[Theorem 1.3]{BFT} raised it to \(\beta=(5-\sqrt5)/10\). Aires, Chan, Pak and Panova~\cite{ACPP} proved that \(\delta(P)\ge\beta+\epsilon\) for some universal \(\epsilon>0\). Their proof uses a height-order analysis of the BFT triples and bounds on the range and width in different regimes.
+
+\begin{theorem}\label{thm:main}
+For every finite poset \(P\) that is not a chain,
+\[
+ \delta(P)>\frac{5-\sqrt5}{10}+530\cdot10^{-6}>0.2769232.
+\]
+\end{theorem}
+
+The estimate is independent of the width, dimension and incomparability degree of \(P\). The general \(1/3\)--\(2/3\) conjecture remains open.
+
+The proof tracks the expected number of inversions crossing a cut in the order of expected ranks. Each inversion of span \(r\) requires a descent cost of at least \(r-1\). A three-element estimate bounds this cost by the excess of the two-step mean gap over a value close to two. At a cut of maximum expected inversion count, the contributions of the signed rank displacements cancel on average at every span. We use this cancellation together with a Laplace estimate that allows one- and two-step gaps.
+
+The analytic and combinatorial parts of the proof reduce the numerical work to rational inequalities. Section~\ref{sec:verification} describes the finite certificates and how the companion program reproduces them. Every terminating decimal used below denotes an exact rational number.
+
+\section{Ranks, gaps and cuts}\label{sec:setup}
+
+Write \(h(x)=\E f(x)\). Throughout the proof we use
+\[
+ \begin{gathered}
+ \eta=530\cdot10^{-6},\qquad \alpha=\frac{127}{10}\eta,\qquad p_0=0.276924,\\
+ g_0=\frac{5-11p_0}{2},\qquad m_0=0.318,\qquad v_0=3.525.
+ \end{gathered}
+\]
+The rational comparisons \(0.2769232<\beta+\eta<p_0<1/3\) are included in the verification. Under \(\delta(P)\le p_0\), the heights are distinct and their increasing order agrees with the majority order, by \cite[Lemma 2.1 and Corollary 2.2]{ACPP}. This order is a linear extension. We denote it by \(x_1,\ldots,x_n\), put \(h_i=h(x_i)\), and set
+\[
+ d_i=h_i-i,\qquad M=\max_i|d_i|,\qquad
+ C_i=\sum_{a\le i<b}\Prob(x_b\prec_f x_a).
+\]
+Here \(C_0=C_n=0\). For each extension, the number of inversions across cut \(i\) is \(\sum_{k\le i}(f(x_k)-k)\): each label in the prefix contributes the number of outside labels before it after the ranks within the prefix are subtracted. Therefore
+\begin{equation}\label{eq:cuts}
+ C_i=\sum_{k\le i}d_k,\qquad d_i=C_i-C_{i-1}.
+\end{equation}
+
+The order polytope is \(\{u\in[0,1]^P:u_x\le u_y\text{ if }x\le_P y\}\). For a uniform point \(U\) of this polytope, put \(Z_x=(n+1)U_x\). Each ordering of distinct coordinates consistent with \(P\) describes a simplex of the same volume. Conditional on the induced linear extension, the coordinates are thus the uniform order statistics, so \(\E Z_x=h(x)\). The density of \(Z_y-Z_x\) is log-concave \cite[Lemma 5.1]{ACPP}. We use the window estimate of \cite[Lemma 5.3]{ACPP}: if \(b\) is minimal and \(x\ne b\), then
+\begin{equation}\label{eq:window}
+   3\Var(Z_b-Z_x)\ge h(b)^2.
+\end{equation}
+For a minimal element, its parameter \(a_b\) in that lemma equals \(h(b)\), since the lower endpoint of its legal coordinate interval is zero.
+
+\begin{lemma}[Shepp's inequality along a sequence]\label{lem:shepp}
+For distinct labels \(y_0,\ldots,y_r\) and \(\lambda\ge0\),
+\[
+ \E e^{-\lambda(Z_{y_r}-Z_{y_0})}
+ \le \prod_{j=0}^{r-1}\E e^{-\lambda(Z_{y_{j+1}}-Z_{y_j})}.
+\]
+\end{lemma}
+\begin{proof}
+The continuous form of Shepp's association \cite{Shepp} (see the proof of \cite[Lemma 5.4]{ACPP}) gives positive association of \(Z_a-Z_b\) and \(Z_c-Z_b\). Applying the increasing map \(u\mapsto e^{\lambda u}\) and the decreasing map \(v\mapsto e^{-\lambda v}\) gives a nonpositive covariance. Their product equals \(e^{-\lambda(Z_c-Z_a)}\). Repeated application gives the inequality.
+\end{proof}
+
+We will also use two consequences of log-concavity. A nonnegative variable with log-concave survival function and mean \(s>0\) is dominated in convex order by an exponential of mean \(s\). The ratio of its survival function to the exponential survival function is log-concave and equals one at zero. Thus their difference changes sign at most once, from positive to negative, and has integral zero by equality of the means. Integrating the difference against any nondecreasing derivative gives the assertion. The same proof by summation by parts applies to a distribution on \(\{1,2,\ldots\}\) with log-concave tails, with the geometric distribution of the same mean as comparator. The second moment in the continuous case is in particular at most \(2s^2\). The survival function of a nonnegative variable with a log-concave density is log-concave. This follows, for example, because the ratio of the density at \(t+u\) to its value at \(t\) is nonincreasing in \(t\) for each \(u\ge0\), so its hazard rate is nondecreasing on the support. Likewise a log-concave sequence of masses with interval support has log-concave tails.
+
+\section{Laplace bounds for individual gaps}\label{sec:gaps}
+
+For distinct \(x,y\) with \(h(x)<h(y)\), let \(D=f(y)-f(x)\), \(X=Z_y-Z_x\), \(\mu=h(y)-h(x)\), and \(p=\Prob(D<0)=\Prob(X<0)\). When \(p>0\) set \(t=\Prob(D=-1)/p\). Adjacent swaps give \(\Prob(D=1)=\Prob(D=-1)=pt\). The sequences of masses on the two signs are log-concave, by the rank-gap inequality of Kahn and Saks \cite[Theorem 2.5]{KS}. In particular the conditional reverse gap has
+\begin{equation}\label{eq:geometric}
+ \Prob(-D\ge j\mid D<0)\le(1-t)^{j-1}\qquad(j\ge1).
+\end{equation}
+If \(a_i=\Prob(D=i)\) and \(b_i=\Prob(D=-i)\), we also have \(a_2+b_2\le2a_1\). To see this, in an extension with \(|D|=2\), move the intervening letter out of the three positions so that the resulting pattern contains the adjacent block \(xy\). If the letter is comparable with an endpoint, its required side determines the move. If it is incomparable with both, use \(xyw\) for \(xwy\), and \(wxy\) for \(ywx\). The reverse move is determined by the chosen immediate neighbor of the block and its comparabilities. Thus there are at most two preimages of each extension with block \(xy\).
+
+\begin{lemma}[Packed-height bounds]\label{lem:packing}
+Let \(H(p,t)\) be the packed height of \cite[Section 2]{BFT}, so that \(\mu\ge H(p,t)\). For \(0<p\le7/25\) and \(0<t\le1\), it is nonincreasing in each argument, convex in \(p\) for fixed \(t\), and satisfies
+\begin{align}
+ H(p,t)&\ge (5-11p)/2,\label{eq:packbase}\\
+ H(p,t)&\ge 7/2-p(2t^2+9t/2+7/2+1/t),\label{eq:packtwo}\\
+ H(p,t)&\ge 4-p(1+t)^4/t.\label{eq:packthree}
+\end{align}
+\end{lemma}
+\begin{proof}
+For later use the exact affine pieces, indexed by \(k\), are
+\[
+ H_{\mathrm{i},k}=k+1-\frac{p(1+t)^{k+1}}{t},\qquad
+ H_{\mathrm{ii},k}=k+\frac32-
+      \frac{p(1+t)^{k-1}(4t^2+5t+2)}{2t}.
+\]
+They follow by evaluating the packed sequences of \cite[Lemma 2.2]{BFT}; see \cite[Appendix A, (A.2)]{ACPP}. As \(1/p\) increases, the cases are \((\mathrm{ii},1),(\mathrm{i},2),(\mathrm{ii},2),(\mathrm{i},3),\ldots\). The right endpoints in \(1/p\) of cases \((\mathrm{i},k)\) and \((\mathrm{ii},k)\) are \((1+t)^{k-1}(1+2t)\) and \((1+t)^{k-1}(1+2t+2t^2)\), respectively. Consecutive affine pieces meet at these boundaries and their slopes increase as \(p\) increases. This gives convexity and the lower bounds from pieces \((\mathrm{ii},2)\) and \((\mathrm{i},3)\). The monotonicity in \(t\) follows from \cite[Lemma 2.3]{BFT}, since \(7/25<1-1/\sqrt2\). Apply that monotonicity and the supporting line of piece \((\mathrm{ii},1)\) at \(t=1\) to obtain \eqref{eq:packbase}. For \(p=0\), the pair is comparable in the stated height order, giving \(\mu\ge1\).
+\end{proof}
+
+\begin{lemma}[Small gaps]\label{lem:smallgap}
+Suppose \(0<p\le p_0\), and let \(b=\E[-X\mid X<0]\). Then \(b\le v_0(\mu-1/2)\). In addition
+\[
+ b\le
+ \begin{cases}
+  23/20,&\mu\le1.001,\\
+  13/8,&1.001<\mu\le1.06 .
+ \end{cases}
+\]
+If \(\mu\le1.17\), then \(t>11/20\) and, for \(\varepsilon=p(1-t)\),
+\begin{equation}\label{eq:slopes}
+ \mu-\frac{5-11p}{2}
+ \ge \max\left\{\frac{13}{20}\varepsilon,\frac{12}{25}\frac{\varepsilon}{t}\right\}.
+\end{equation}
+For \(\lambda\ge0\) with \(\lambda b<1\), putting \(b=0\) when \(p=0\), we have
+\begin{equation}\label{eq:laplace-q}
+ \E e^{-\lambda X}\le Q_p(\lambda,\mu,b):=
+ \frac{(1-p)^2}{1-p+\lambda(\mu+pb)}+\frac{p}{1-\lambda b}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose \(\mu\le1.17\). By \eqref{eq:packbase}, \(p\ge(5-2\cdot 1.17)/11>1/5\). The support line \eqref{eq:packtwo} gives \(H(p_0,11/20)>1.17\), so \(t>11/20\). Let \(v_p\) solve \(p(1+v_p)(1+2v_p)=1\), so that \(8/13<v_p<1\). If \(t\le v_p\), the affine formulas at \(v_p\) and at 1 give
+\[
+ H(p,t)-H(p,1)\ge
+ \frac{-3v_p^2+6v_p-2}{2v_p(1+v_p)(1+2v_p)}\ge\frac1{12}.
+\]
+For the last inequality, clear the denominator and use concavity of the resulting cubic on \([8/13,1]\), with nonnegative endpoint values. Since \((13/20)p_0(1-11/20)<1/12\), this proves the first slope bound for \(t\le v_p\).
+
+For \(t>v_p\), there are two cases. If \(1/p\le1+2t+2t^2\), then \(t>20/27\) and
+\[
+ H(p,t)-H(p,1)=p(1-t)(2-1/t)\ge(13/20)\varepsilon .
+\]
+Otherwise the difference minus \((13/20)\varepsilon\) is \((1-pG(t))/2\), where \(G(t)=2/t-37/10+(47/10)t+2t^2\). For \(t\ge20/27\),
+\[
+ 1+2t+2t^2-G(t)=(1-t)((27/10)t-2)/t\ge0.
+\]
+On \([8/13,20/27]\) use convexity of \(G\) and the endpoint bounds \(p_0 G(t)<1\).
+
+For the second slope bound, write \(a=12/25\). In case \((\mathrm{ii},1)\) one has \(t>37/50\) and \(p(1-t)(2-1/t)\ge a\varepsilon/t\). In case \((\mathrm{i},2)\), the difference \(H(p,t)-H(p,1)-a\varepsilon/t\) is \((1-pG_a(t))/2\), where
+\[
+ G_a(t)=2(1+a)/t-(5+2a)+6t+2t^2.
+\]
+For \(t\ge37/50\), use \(1+2t+2t^2-G_a(t)=2(1-t)(2t-1-a)/t\ge0\). On \([11/20,37/50]\), convexity and the endpoint bounds give \(p_0G_a(t)<1\). In case \((\mathrm{ii},2)\) the difference is \(1-pJ_a(t)\), with \(J_a(t)=2t^2+9t/2-2-a+(1+a)/t\). Convexity and the endpoint values give \(p_0 J_a(t)<1\) on \([11/20,9/16]\). On \([9/16,1]\) the function \((1+t)(1+2t)-J_a(t)\) is concave and nonnegative at the endpoints. Use \(1/p\ge(1+t)(1+2t)\) in this case. These cases exhaust the possibilities because
+\[
+ 1/p\le \frac{11}{5-2\cdot1.17}
+ <(1+11/20)(1+2\cdot11/20+2(11/20)^2).
+\]
+Here \(H(p,1)=(5-11p)/2\), since \(p>1/5\).
+
+By \eqref{eq:geometric} and the order-statistic representation, \(b=\E[-D\mid D<0]\le1/t\). If \(\mu\le1.06<g_0+1/12\), the preceding bound at \(v_p\) makes \(t>v_p>8/13\); it applies because \(\mu\le1.17\). If \(\mu\le1.001\), the inequality \(H(p_0,20/23)>1.001\) makes \(t>20/23\). These give the two bounds for small \(\mu\).
+
+For the linear bound on \(b\), note that \(b_1=pt\le p/b\) and \(b_2/b_1\ge1-1/b\). Indeed, if \(b_2/b_1=r<1\), log-concavity bounds the conditional tail by the powers of \(r\), giving \(b\le1/(1-r)\); the case \(r\ge1\) is immediate. As \(a_2+b_2\le2a_1\) and \(a_1=b_1\), log-concavity gives \(a_j\le(p/b)(1+1/b)^{j-1}\) for \(j\ge1\). Summing the first \(k\) positive tails and subtracting the negative first moment yields
+\[
+ \mu\ge k-pb(1+1/b)^k\qquad(k\ge1).
+\]
+If \(b\le3/2\), use \(\mu\ge g_0\). Otherwise put \(h=\log(1+1/b)\). As a function of real \(k\), the right side is maximized at \(k_*=\log(1/(pbh))/h>1\), using \(bh<1\) and \(p(1+1/b)<1\). Rounding to the nearest integer loses at most \(he^{h/2}/8\), by the second derivative bound on that interval. Applying \(-\log(bh)\ge1-bh\) gives
+\[
+ \mu\ge\frac{\log(1/p)}{h}-b-\frac{he^{h/2}}8.
+\]
+For \(b\ge3/2\), one has \(h\le 1/(b+91/200)\). To check this, put \(x=1/b\) and note that \(x/(1+91x/200)-\log(1+x)\) has its minimum on \([0,2/3]\) at an endpoint, as its derivative changes sign at most once from positive to negative. At \(2/3\), use \(\log(5/3)<23/45<200/391\). Also \(\log(1/p)\ge1+1/v_0\) and \(e^{h/2}\le13/10\). Consequently
+\[
+ \mu\ge\frac b{v_0}+\frac{91}{200}(1+1/v_0)
+             -\frac{23}{45}\frac{13}{80}>\frac b{v_0}+\frac12.
+\]
+All numerical comparisons in this argument are checked by the verifier.
+
+Finally, both conditional magnitudes, on the positive and negative sides of \(X\), have log-concave densities. Their means are \((\mu+pb)/(1-p)\) and \(b\). Comparing each in convex order to an exponential of its mean, as in Section~\ref{sec:setup}, gives \eqref{eq:laplace-q}.
+\end{proof}
+
+\begin{lemma}[Keeping the first positive gap]\label{lem:firstmass}
+With the notation of Lemma~\ref{lem:smallgap}, let \(a=\Prob(D=1)\), \(q=1-p\) and \(w=q-a\). For \(\lambda\ge0\), \(\lambda b<1\), we have
+\begin{equation}\label{eq:firstmass}
+ \E e^{-\lambda X}\le Q^{(1)}_p(\lambda,\mu,b,a)
+ :=\frac{1}{1+\lambda}
+  \left(a+\frac{w^2}{w+\lambda(\mu+pb-q)}\right)
+   +\frac{p}{1-\lambda b},
+\end{equation}
+where the term with numerator \(w^2\) is zero if \(w=0\). On the domain \(w\ge0\), \(\mu+pb-q\ge0\), this expression is nondecreasing in \(p,b,a\), nonincreasing in \(\mu\), and log-convex in \(\lambda\).
+\end{lemma}
+\begin{proof}
+Conditional on \(D=k>0\), \(X=(n+1)B\) with \(B\) beta distributed with parameters \(k,n+1-k\). For an independent gamma variable \(Y\) with shape \(n+1\) and rate one, \(BY\) has shape \(k\) and rate one. Jensen's inequality conditional on \(B\) gives \(\E[e^{-\lambda X}\mid D=k]\le(1+\lambda)^{-k}\).
+
+If \(w>0\), the variable \(D-1\) conditional on \(D\ge2\) has log-concave masses and tails, and mean \((\mu+pb-q)/w\). Use its geometric comparator from Section~\ref{sec:setup} to bound the convex transform \(k\mapsto(1+\lambda)^{-k}\). Include the separate contribution \(a/(1+\lambda)\) and the negative-side exponential comparison of \eqref{eq:laplace-q}. This gives \eqref{eq:firstmass}.
+
+For monotonicity on the interior, put \(z=w/(w+\lambda(\mu+pb-q))\in[0,1]\). The derivatives in \(a\) and \(b\) are
+\[
+  \frac{(1-z)^2}{1+\lambda},\qquad
+  \lambda p\left((1-\lambda b)^{-2}-\frac{z^2}{1+\lambda}\right).
+\]
+The derivative in \(p\) of the positive-side contribution is
+\(\bigl[-2z+(1-\lambda(b+1))z^2\bigr]/(1+\lambda)\). This is minimized for \(z=1\) and is then \(-1-\lambda b/(1+\lambda)\). Adding the derivative \(1/(1-\lambda b)\) of the negative-side term proves the claimed sign. The sign in \(\mu\) follows directly from the denominator. The boundary statements follow by continuity. The expression is a sum of Laplace transforms with nonnegative weights, since each factor of the form \(1/(1+\lambda c)\) for \(c\ge0\) is the transform of an exponential or of zero, and similarly \(1/(1-\lambda b)\) is the transform of the negative of an exponential. Hölder's inequality gives log-convexity.
+\end{proof}
+
+\section{Displacements and a one-step bound}\label{sec:displacements}
+
+\begin{lemma}[A comparable consecutive pair in a triple]\label{lem:AB}
+Assume \(\delta(P)\le p_0\). A triple in height order with exactly one of its two consecutive pairs comparable has total height span at least \(2.169\).
+\end{lemma}
+\begin{proof}
+Use Cases A and B of \cite[Section 4]{BFT}, up to duality. In Case A, \(x,y<_P z\) and \(x\parallel y\). With \(p=\Prob(y\prec_f x)\), the rank span of \(x,z\) equals one with probability at most \(p\), and is at most two with probability at most \(p+\Prob(D=1)\), where \(D=f(y)-f(x)\). Hence the mean span is at least \(3-3p_0>2.169\).
+
+In Case B, \(y<_P z\) and \(x\) is incomparable with both. If the total span is below \(2.169\), then \(\mu=h(y)-h(x)<1.17\), since a comparable gap is at least one. By Lemma~\ref{lem:smallgap}, \(t>11/20\). Keeping the rank-gap inequality in the proof of \cite[Theorem 4.2]{BFT} gives
+\[
+ h(z)-h(y)\ge 1+3b_1-2b_2\ge 1+p(5t-2)\ge1+3p/4,
+\]
+where \(b_j=\Prob(D=-j)\) and \(b_2\le p-b_1\). Adding \(\mu\ge(5-11p)/2\) gives span at least \(7/2-19p_0/4>2.169\).
+\end{proof}
+
+\begin{lemma}[Flow forced by a minimal element]\label{lem:minflow}
+Let \(A\) be the prefix of size \(s\) in the reference order, and let \(b\) be a minimal element outside \(A\). Then \(C_s\ge F_s(h(b))\), where
+\[
+ F_s(h)=
+ \begin{cases}
+  s+1-h,&h\le(s+2)/2,\\
+  s(s+1)/(2(2h-1)),&h\ge(s+2)/2.
+ \end{cases}
+\]
+If \(x\) precedes \(b\) in the reference, the inclusive principal ideal of \(x\) has size \(k\), and \(\Prob(b\prec_f x)\le p\le1/2\) with \(p>0\), then \(h(b)\ge(1+k/p)/2\).
+\end{lemma}
+\begin{proof}
+Deleting \(b\) from a uniform extension gives a random word with a legal initial interval of \(K\) slots. Conditional on the word, the rank \(J=f(b)\) is uniform on \([K]\), so \(2h(b)-1=\E K\). At least \((s+1-J)_+\) members of \(A\) follow \(b\). Its conditional expectation equals \(s+1/2-K/2\) for \(K\le s+1\), and \(s(s+1)/(2K)\) for \(K\ge s+1\). These join to form a convex function of \(K\), giving the flow bound by Jensen's inequality.
+
+For the second assertion, \(\{J\le k\}\) implies \(b\prec_f x\), since \(f(x)\ge k\) and the ranks are distinct. Its probability is \(\E[\min(1,k/K)]\). For \(u\le k\) one has \(1\ge2p-p^2 u/k\). For \(u\ge k\) the tangent to \(k/u\) at \(u=k/p\) gives the same lower bound for \(\min(1,k/u)\). Therefore \(p\ge2p-p^2(2h(b)-1)/k\), as required.
+\end{proof}
+
+\begin{proposition}[A lower bound on the maximum displacement]\label{prop:displacement}
+If \(P\) is not a chain and \(\delta(P)\le p_0\), then \(M>m_0\).
+\end{proposition}
+\begin{proof}
+Successive deletion of least elements preserves all remaining comparison probabilities and displacements. The remaining non-chain has at least two minimal elements. Let \(b=x_r\) be the second one in its height order. Suppose \(M\le m_0\). If \(b\) were the last label it would be isolated, with absolute displacement \((n-1)/2\ge1/2\). Thus the smaller height gap from \(b\) to its two neighbors is at most \(1+M\), since their sum is \(2+d_{r+1}-d_{r-1}\).
+
+For that pair let \(X\) be its scaled coordinate difference oriented from lower to higher height, with mean \(\mu\) and negative mass \(p\). If \(s=\E[-X\mid X<0]\) (zero for \(p=0\)), the exponential comparisons used in Lemma~\ref{lem:smallgap} give
+\begin{equation}\label{eq:var}
+ \Var(X)\le2\left(\frac{(\mu+ps)^2}{1-p}+ps^2\right)-\mu^2 .
+\end{equation}
+The expression increases with \(\mu,p,s\ge0\). For \(p>0\),
+\(H(p,0.42)\ge4-p_0(1.42)^4/0.42>1+m_0\), so \(t>0.42\) and \(s\le1/0.42\). Substitute \(\mu=1+m_0\), \(p=p_0\) and \(s=1/0.42\) into \eqref{eq:var}. Three times the result is below \((7-m_0)^2\); by \eqref{eq:window} this gives \(r\le6\).
+
+For \(r=2\), the slot variable \(K\) of Lemma~\ref{lem:minflow} satisfies
+\[
+ p_0\ge \Prob(b\text{ is first})=\E(1/K)\ge (7-\E K)/12.
+\]
+The first inequality uses the comparison with \(x_1\). The last follows from \((K-3)(K-4)\ge0\) for positive integers \(K\). Thus \(h(b)=(1+\E K)/2\ge4-6p_0>2+m_0\).
+
+For \(r\ge3\), if the preceding prefix is a chain, Lemma~\ref{lem:minflow} with \(x=x_{r-1}\) gives \(h(b)\ge(1+(r-1)/p_0)/2>r+m_0\). Otherwise let \(x_i,x_{i+1}\) be the first consecutive incomparable pair within the prefix. Its first label is not \(x_1\), because the prefix is an ideal with a unique minimal element. Hence \(i\ge2\), and Lemma~\ref{lem:AB} applies to \(x_{i-1},x_i,x_{i+1}\). It gives \(d_{i-1}\le M-0.169\). As \(i-1<r-1\), the flow through cut \(r-1\) satisfies
+\[
+ \frac{(r-1)r}{2(2r+2m_0-1)}\le C_{r-1}
+ \le d_{r-1}+(r-2)m_0-0.169,
+\]
+by Lemma~\ref{lem:minflow} and \eqref{eq:cuts}. The inequalities contradict \(d_{r-1}\le m_0\) for \(r\le4\). For \(r=5,6\), consider \(x_{r-1},b\), an incomparable pair by minimality of \(b\) and the height order. Its mean gap is at most
+\[
+ u_r=1+(r-1)\left(m_0-\frac{r}{2(2r+2m_0-1)}\right)-0.169.
+\]
+The line \eqref{eq:packtwo} gives \(H(p_0,0.6)>u_5\) and \(H(p_0,0.55)>u_6\), so put \(s\le1/0.6\) or \(s\le1/0.55\), respectively. Substituting these with \(\mu=u_r\) and \(p=p_0\) in \eqref{eq:var} again contradicts \(3\Var(X)\ge h(b)^2\ge(r-m_0)^2\). The rational inequalities are checked in Section~\ref{sec:verification}.
+\end{proof}
+
+\begin{proposition}[One-step Laplace estimate]\label{prop:onestep}
+Suppose \(\delta(P)\le p_0\) and \(P\) is not a chain. Put
+\[
+ c=0.069,\qquad K=0.04047,\qquad L=0.33,\qquad
+ \kappa=K-L(1-g_0),\qquad \lambda=c/M.
+\]
+For a consecutive gap \(X=Z_{x_{i+1}}-Z_{x_i}\) of mean \(\mu\),
+\begin{equation}\label{eq:onestep}
+ M\bigl[\E e^{-\lambda X}-1\bigr]\le -K+L(\mu-g_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every such \(\mu\) satisfies \(g_0\le\mu\le1+2M\), by Lemma~\ref{lem:packing} and the definition of \(M\). Both transforms on the right of \eqref{eq:laplace-q} and \eqref{eq:firstmass} are convex in \(\lambda\) and equal one at zero. Thus their increments divided by \(\lambda\) are nondecreasing.
+
+If \(p>0\) and \(1\le1/t\le9/2\), use the intervals \([i/1000,(i+1)/1000]\), for \(1000\le i<4500\). Put
+\[
+ t_i=1000/i,\quad u_i=H(p_0,t_i),\quad a_i=p_0t_i,\quad
+ m_i=\max\{m_0,(u_i-1)/2\},\quad b_i=(i+1)/1000 .
+\]
+Then \(\mu\ge u_i\), \(M\ge m_i\), \(b\le b_i\), and \(a=pt\le a_i\). Apply Lemma~\ref{lem:firstmass}, increasing \(p,b,a\) first and then decreasing \(\mu\) to \(u_i\). The monotonicity inequalities apply throughout: \(a_i\le p_0<1-p_0\), \(u_i+p_0 b_i-(1-p_0)>0\), and \(cb_i/m_i\le9c/(2m_0)<1\). Convexity yields
+\[
+ M[Q^{(1)}_p(c/M,\mu,b,a)-1]
+ \le m_i[Q^{(1)}_{p_0}(c/m_i,u_i,b_i,a_i)-1]
+ <-K+L(u_i-g_0).
+\]
+The last comparison is checked explicitly for all \(3500\) intervals using the packed-height formula. If \(p=0\), \eqref{eq:laplace-q} and \(\mu\ge1\) give the bound from \(-c/(1+c/m_0)<-K+L(1-g_0)\).
+
+In the remaining case \(1/t>9/2\), we have \(\mu\ge H(p_0,2/9)>1.9\). Put \(u=1/(\mu-1)\le10/9\), use \(b\le v_0(\mu-1/2)\), and let \(Q_*(u)\) be the right side of \eqref{eq:laplace-q} after taking \(p=p_0\), \(\lambda=2cu\), and this upper bound on \(b\). The expression \(Q_p\) is nondecreasing in \(b,p\): with \(q=1-p\) and \(D_0=q+\lambda(\mu+pb)\), the derivative in \(b\) has sign \((1-\lambda b)^{-2}-(q/D_0)^2\ge0\), and in \(p\) the derivative of the positive term is at least \(-1-\lambda b\), while that of the negative term is \(1/(1-\lambda b)\). The denominators of \(Q_*(u)\) are positive affine functions of \(u\), using \(2cv_0(1+u/2)<1\). In particular \(Q_*\) is convex. The two rational comparisons at \(u=0,10/9\) verify
+\[
+ Q_*(u)-1\le 2u[-K+L(1-g_0)]+2L
+\]
+on the full interval. Since \(M\ge(\mu-1)/2\), convexity in \(\lambda\) now gives \(M[Q_p(c/M,\mu,b)-1]\le[Q_*(u)-1]/(2u)\). This proves \eqref{eq:onestep}.
+\end{proof}
+
+\section{Descent cost and three-element estimates}\label{sec:triples}
+
+For a reference order \(x_1,\ldots,x_n\), write \(f_i=f(x_i)\). Say that a cut \(k\) is visited if \(\{f_1,\ldots,f_k\}=[k]\). The intervals between successive visited cuts are the blocks of \(f\) relative to the reference. Put \(D_i=f_i-f_{i+1}\) and
+\[
+ \tau_i=\E[(D_i-1)_+],\qquad \xi_i=\Prob(D_i>0,\ D_{i+1}>0),
+ \qquad \zeta_i=\tfrac12(\tau_i+\tau_{i+1})+\xi_i,
+\]
+where \(t_+=\max(t,0)\).
+
+\begin{lemma}[Descent cost]\label{lem:blockcost}
+For every permutation of the ranks,
+\[
+ \sum_B (|B|-2)_+
+ \le \sum_i (D_i-1)_+ +\sum_i \mathbf1_{\{D_i>0,\ D_{i+1}>0\}},
+\]
+where \(B\) runs through the blocks. Consequently, for \(j-i=r\ge2\),
+\begin{equation}\label{eq:longinv}
+ (r-1)\Prob(f_j<f_i)\le \sum_{\ell=i}^{j-1}\tau_\ell+
+                                      \sum_{\ell=i}^{j-2}\xi_\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A block of size \(s\) permutes \(s\) consecutive ranks. Each gap between its ranks is crossed by some descent, since otherwise the lower ranks would all precede the upper ranks and the corresponding cut would be visited. A maximal descending run from rank \(a\) to rank \(b<a\) contributes \(a-b-1\) to the right side, which counts the interior integer ranks of that run. Each interior rank of the block is interior to at least one such run: otherwise the runs crossing the gaps immediately above and below that rank would both have it as an endpoint. Different maximal descending runs have disjoint positions, so they cannot share an endpoint rank. Thus the cost of the block is at least \(s-2\).
+
+If \(f_j<f_i\), replace \(f_i,\ldots,f_j\) by their relative ranks. This interval has one block, since a visited internal cut would put its first rank below its last. The replacement preserves descent signs and can only reduce the descent magnitudes. Its cost is at least \(r-1\), and taking expectations gives \eqref{eq:longinv}.
+\end{proof}
+
+\begin{corollary}[The start of an incomparable run]\label{cor:run}
+Consider a maximal run of incomparable consecutive pairs in a reference linear extension, with a number of pairs different from two. Take its first five labels, or all its labels if it is shorter. If the probability that a block of size at least three meets these labels is at most \(1/9\), then the first pair of the run has balance at least \(1/3\).
+\end{corollary}
+\begin{proof}
+On the event that no such block meets the chosen labels, fix all exterior blocks and whether a block of size two crosses the right boundary of the chosen segment. None can cross the left boundary, by maximality of the run. The available segment is uniformly tiled by singleton blocks and blocks of size two. Indeed, each tiling gives one extension after the exterior blocks are fixed: a size-two block reverses an incomparable consecutive pair, and concatenation preserves every comparison between distinct blocks.
+
+For \(s=2,4,5\) available labels, the fraction of these tilings that start with a block of size two is \(1/2,2/5,3/8\), respectively. These are the only possible sizes, by the hypothesis on the number of pairs and by the absence of a crossing block at the boundary of an entire run. The fractions follow from the recurrence \(T_0=T_1=1\), \(T_s=T_{s-1}+T_{s-2}\), since \(T_{s-2}\) tilings start with a size-two block. The probability of that block at the start is therefore at least \((3/8)(1-1/9)=1/3\). Swapping the pair in that block gives a bijection with the extensions having two singleton blocks at those positions. Both orientations have probability at least \(1/3\).
+\end{proof}
+
+\begin{lemma}[Swaps in an antichain triple]\label{lem:triple-swaps}
+Let \(x,y,z\) be pairwise incomparable. Set \(s=\Prob(z\prec_f x)\), \(\xi=\Prob(z\prec_f y\prec_f x)\), and let \(E\) be the sum of the probabilities of the orientations \(y\prec_f x\), \(z\prec_f y\) with rank separation at least two. Then \(E\ge2s/3\) and \(E\ge2\xi\).
+\end{lemma}
+\begin{proof}
+Within \(z\prec_f x\), an inversion counted by \(E\) occurs unless the labels occupy the consecutive block \(zyx\). Permuting that block into \(yzx\) and \(zxy\) gives two disjoint sets of the same size, each within \(z\prec_f x\). Therefore the exceptional block has probability at most \(s/3\), giving the first inequality.
+
+Within \(F=\{z\prec_f y\prec_f x\}\), let \(A\) and \(B\) indicate adjacency of \(y,x\) and \(z,y\), respectively. Swapping \(y,x\) on \(F\cap A\) gives a long inversion of \(z,y\), disjoint from \(F\setminus B\), which also gives such an inversion. Similarly swapping \(z,y\) on \(F\cap B\) gives a long inversion of \(y,x\), disjoint from \(F\setminus A\). Adding the two counts gives \(E\ge2\Prob(F)\).
+\end{proof}
+
+\begin{lemma}[Three-element cost estimate]\label{lem:ternary}
+Suppose \(\delta(P)\le\beta+\eta\) and use the height order. Let \(H_i=h_{i+2}-h_i\) and \(Z=3.11\). Then
+\begin{equation}\label{eq:ternary}
+  0\le \zeta_i\le Z(H_i-2+\alpha).
+\end{equation}
+If \(x_i\parallel x_{i+2}\), then \(H_i\ge H_*=2.0182\).
+\end{lemma}
+\begin{proof}
+Write \(x,y,z\) for the labels, \(H\) for their span, and \(p,p'\) for the two consecutive inversion probabilities. Both probabilities are at most \(p_0\). For any consecutive mean gap \(\mu\), Lemma~\ref{lem:smallgap} gives \(\tau\le p_0(v_0(\mu-1/2)-1)\), also for a comparable gap, where \(\tau=0\) and \(\mu\ge1\). Shepp's association of the differences about \(y\), used in opposite directions, gives \(\xi\le pp'\le p_0^2\). For \(H\ge2.146\) it gives
+\[
+ \zeta_i\le (p_0/2)(v_0(H-1)-2)+p_0^2\le Z(H-2+\alpha),
+\]
+checking the inequality at \(2.146\) and comparing slopes.
+
+For \(H<2.146\), both one-step gaps are between \(g_0\) and \(2.146-g_0<1.17\). Write \(E\) for the sum of their long inversion probabilities. For an incomparable pair, Lemma~\ref{lem:smallgap} gives \(t>11/20\); by \eqref{eq:geometric}, \(\tau\le p(1/t-1)\). Hence \(\tau_i+\tau_{i+1}\le(20/11)E\). In a chain, \(\zeta_i=0\) and \(H\ge2\). Cases A and B of BFT are excluded by Lemma~\ref{lem:AB}.
+
+In Case D, \(x<_P z\) while \(y\) is incomparable with both. Let \(p(i,j)\) be the probability that \(f(y)-f(x)=i\) and \(f(z)-f(y)=j\). Put
+\[
+ S=p+p',\quad a_1=p(1,1),\quad a_2=p(1,2)+p(2,1),\quad
+ a_3=p(2,2),\quad R=S-2a_1-a_2.
+\]
+We use \(E\le R\) and \(4a_1a_3\le a_2^2\) from \cite[Lemma 2.4 and (2.2)]{ACPP}, based on the cross-product inequality of \cite[Theorem 3.2]{BFT}. For \(x_5=p(2,3)+p(3,2)\), the rank-span count leading to \cite[(5.1)]{BFT}, keeping the actual value of \(H\), gives \(6-H\le5S+4a_1+2a_2+2a_3+x_5\). Together with \(S+a_1+a_2+a_3+2x_5\le1\) from \cite[(5.6)]{BFT}, it gives
+\begin{equation}\label{eq:caseD}
+ 7+2(2-H)\le9S+7a_1+3a_2+3a_3,\qquad
+ 2(a_2+a_3)\le S+H-2.
+\end{equation}
+Put \(v=(H-2)_+\) and \(c_D=(7\sqrt5-1)/4\). Normalize \(a_1,a_2,a_3\) by \(S+v\). The conditions of \cite[Claim 2.5]{ACPP} hold with parameter \((2a_1+a_2)/(S+v)\). Its upper bound is the maximum of \(7s/2\) and \((7/2)\sqrt{s^2+1/4}-1/4\) at this parameter \(s\). The function is convex with endpoint values \(3/2,c_D\), so its chord gives
+\[
+ 7a_1+3a_2+3a_3\le c_D(S+v)-(c_D-3/2)(R+v).
+\]
+Using \(S\le2(\beta+\eta)\) and \(2\beta(9+c_D)=7\), we obtain
+\begin{equation}\label{eq:R}
+ (c_D-3/2)R\le 2(9+c_D)\eta+2(H-2)+(3/2)v.
+\end{equation}
+For \(H\ge2\), the right side is at most \((7/2)(H-2+\alpha)\); for \(H<2\), it is at most \(2(H-2+\alpha)\). In both cases \(H-2+\alpha\ge3R/5\). As \(\xi_i=0\), it follows that \(\zeta_i\le(50/33)(H-2+\alpha)\).
+
+In Case C all three labels are incomparable. If \(H\ge2.06\), the second slope bound in \eqref{eq:slopes} gives \(\tau_i+\tau_{i+1}\le(25/12)(H-2g_0)\). Half this bound plus \(p_0^2\) is below \(Z(H-2+\alpha)\), by comparison at \(H=2.06\) and of the slopes.
+
+For the remaining range \(2g_0\le H\le2.06\), order the two gaps as \(\mu_1\le\mu_2\), put \(e=1/5000\) and \(u_j=g_0+je\). Let \(t_j\) be the largest positive multiple of \(1/10000\) at most one with \(H(p_0,t_j)>u_j\), where \(H(p,t)\) denotes the packed height. If a gap is at most \(u_j\), its proportion of adjacent inversions exceeds \(t_j\). Cover the range by cells
+\[
+ H\in[H_a,H_b]=[2g_0+re,2g_0+(r+1)e],\qquad \mu_1\in[u_j,u_{j+1}],
+\]
+where \(0\le r<531\) and \(0\le j\le\lfloor(r+1)/2\rfloor\). Then \(\mu_2\le u_{r+1-j}\). In a cell, set
+\[
+ t_1=t_{j+1},\quad t_2=t_{r+1-j},\quad E_{\max}=p_0(2-t_1-t_2),
+ \qquad s_{\max}=\min(p_0,3E_{\max}/2).
+\]
+Lemma~\ref{lem:triple-swaps} implies \(s=\Prob(z\prec_f x)\le s_{\max}\) and \(\xi_i\le E_{\max}/2\). For the outer gap, use monotonicity in \(t\) and \eqref{eq:packtwo} at \(t=1\) to obtain \(H\ge7/2-11s\). Thus cells with \(7/2-11s_{\max}>H_b\) are impossible. In every remaining cell the verifier checks \(H_a\ge H_*\) and
+\[
+ B=Z(H_a-2+\alpha)-\frac{p_0}{2}\bigl(1/t_1+1/t_2-2\bigr)\ge0 .
+\]
+The term subtracted is an upper bound on \((\tau_i+\tau_{i+1})/2\). If \(B\ge\min(p_0^2,s_{\max},E_{\max}/2)\), it remains only to use \(\xi_i\le B\). Otherwise the verifier checks
+\[
+ H\bigl(s_{\max},\max(1/4,1-B/s_{\max})\bigr)>H_b .
+\]
+The outer proportion \(t\) of adjacent inversions thus exceeds the second argument. Every double inversion places \(y\) between \(z,x\), so \(\xi_i\le s(1-t)\le B\). The checks cover all \(36\,489\) remaining cells.
+\end{proof}
+
+\begin{lemma}[Tail using one- and two-step gaps]\label{lem:mixed}
+Under the hypotheses of Lemma~\ref{lem:ternary}, let \(K,L,c,\kappa\) be from Proposition~\ref{prop:onestep}. Define
+\[
+ D_*=H_*-2+\alpha,\qquad \theta=0.0497,\qquad
+ L'=L+\theta/D_*,\qquad \theta'=\theta(1-\alpha/D_*),
+\]
+and put \(\kappa'=\kappa+\theta'/2\) and \(J=\theta'/2+(L'-L)(1-g_0)\).
+For \(i<j\) and \(e=(j-i)\bmod 2\),
+\[
+ \Prob(f_j<f_i)\le
+ \exp\bigl((L'(d_j-d_i)-\kappa'(j-i)+eJ)/M\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Use \(\lambda=c/M\) and \(\log u\le u-1\) in \eqref{eq:onestep}. For a two-step gap with comparable endpoints, its height span \(H\) satisfies \(H\ge2-\alpha\) by \eqref{eq:ternary}. We show that using the two-step gap as a single gap improves the sum of the one-step logarithm bounds by at least \(\theta/M\).
+
+For \(H\ge2.02\), use the exponential comparator for the positive coordinate difference \(X\) to obtain
+\[
+ M\log \E e^{-\lambda X}\le -M\log(1+cH/M)
+ \le -m_0\log(1+2.02c/m_0)<-2K+L(2.02-2g_0)-\theta.
+\]
+The middle inequality uses that \(M\log(1+a/M)\) increases with \(M\) for \(a>0\). The last comparison is certified by an exponential series.
+
+If \(H<2.02\), the triple is a chain or is of Case D. In Case D, when \(a_1>0\), the inequality \(4a_1a_3\le a_2^2\) and \(a_2\le S-2a_1\) give from \eqref{eq:caseD}
+\[
+ 7+2(2-H)\le9S+7a_1+3a_2+3a_3
+ \le 9S+4a_1+\frac{3S^2}{4a_1}.
+\]
+Using \(S\le2p_0\), convexity in \(a_1\), and \(a_1\le p_0\), endpoint checks at \(0.181,p_0\) for \(H\le2.009\) give \(a_1<0.181\). At \(0.2,p_0\) for \(H\le2.02\) they give \(a_1<0.2\). By \eqref{eq:R} we get \(2a_1+R<0.385\) and \(2a_1+R<0.448\) in the two ranges. These inequalities also hold when \(a_1=0\).
+
+If the outer labels are adjacent in Case D, the middle label inverts with one of them. When that inversion is adjacent, the extension has one of the two consecutive triples obtained by interchanging the middle letter with an endpoint of \(xyz\), giving total mass \(2a_1\). When the inversion is long, it has mass at most \(E\le R\). Thus the outer adjacency mass is at most \(0.385\) or \(0.448\) in the respective ranges. In a chain the endpoints have no adjacency mass. Apply Lemma~\ref{lem:firstmass} with \(p=0\), evaluating it at the smaller height span and larger adjacency bound
+\((H_-,b_+)=(2-\alpha,0.385)\) or \((2.009,0.448)\). Log-convexity from zero gives
+\[
+ M\log \E e^{-\lambda X}
+ \le m_0\log Q^{(1)}_0(c/m_0,H_-,0,b_+)
+ <-2K+L(H_--2g_0)-\theta.
+\]
+The last comparisons are checked by the exponential series, establishing the saving.
+
+For an inversion of positive probability with span \(r=j-i=2s+e\), pair the first \(2s\) steps. Every paired gap with incomparable endpoints has span at least \(H_*\), so it contributes at least \(D_*\) to the sum of \(H-2+\alpha\) over the disjoint two-step gaps; the other contributions are nonnegative. By telescoping, at most \((d_{j-e}-d_i+s\alpha)/D_*\) of the paired gaps are of this type. Apply Lemma~\ref{lem:shepp} with a two-step jump for comparable endpoints, and two single steps otherwise. Markov's inequality and \eqref{eq:onestep} give
+\[
+ M\log\Prob(f_j<f_i)
+ \le L(d_j-d_i)-\kappa r-\theta's+(\theta/D_*)(d_{j-e}-d_i).
+\]
+Substitute \(s=(r-e)/2\) and \(d_{j-e}-d_j\le e(1-g_0)\) to obtain the stated estimate.
+\end{proof}
+
+\section{Cancellation at a cut of maximum flow}\label{sec:cut}
+
+Figure~\ref{fig:maximum-cut} shows the pairs of a fixed span whose inversions
+can contribute to a cut. Their signed displacements telescope on either side.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(348,105)
+  \put(174,35){\line(0,1){63}}
+  \put(174,101){\makebox(0,0){cut \(m\)}}
+  \put(48,88){\makebox(0,0)[l]{left of the cut}}
+  \put(300,88){\makebox(0,0)[r]{right of the cut}}
+  \put(49,72){\vector(1,0){146}}
+  \put(101,58){\vector(1,0){146}}
+  \put(153,44){\vector(1,0){146}}
+  \put(44,72){\circle*{4}} \put(200,72){\circle*{4}}
+  \put(96,58){\circle*{4}} \put(252,58){\circle*{4}}
+  \put(148,44){\circle*{4}} \put(304,44){\circle*{4}}
+  \multiput(44,33)(0,3.8){10}{\circle*{1}}
+  \multiput(96,33)(0,3.8){6}{\circle*{1}}
+  \multiput(148,33)(0,3.8){2}{\circle*{1}}
+  \multiput(200,33)(0,3.8){10}{\circle*{1}}
+  \multiput(252,33)(0,3.8){6}{\circle*{1}}
+  \multiput(304,33)(0,3.8){2}{\circle*{1}}
+  \put(44,23){\makebox(0,0){\(m-2\)}}
+  \put(96,23){\makebox(0,0){\(m-1\)}}
+  \put(148,23){\makebox(0,0){\(m\)}}
+  \put(200,23){\makebox(0,0){\(m+1\)}}
+  \put(252,23){\makebox(0,0){\(m+2\)}}
+  \put(304,23){\makebox(0,0){\(m+3\)}}
+  \put(96,5){\makebox(0,0){\(\sum d_i=C_m-C_{m-3}\)}}
+  \put(252,5){\makebox(0,0){\(\sum d_j=C_{m+3}-C_m\)}}
+\end{picture}
+\caption{The three pairs \((i,j)\) with span \(j-i=3\) crossing cut \(m\).
+Each arrow runs from the smaller to the larger index of its pair.
+Subtracting the sum on the left from the sum on the right gives
+\(\sum(d_j-d_i)=C_{m+3}+C_{m-3}-2C_m\le0\) at a maximum cut.}
+\label{fig:maximum-cut}
+\end{figure}
+
+\begin{lemma}[The maximum cut]\label{lem:maxcut}
+Let \(C_m=\max_i C_i\), and assume \(d_{i+1}-d_i\ge-\epsilon\), \(d_{i+2}-d_i\ge-2\gamma\), where \(\epsilon\ge4\gamma>0\). Extend the indices as necessary by taking ordinal sums with chains before and after \(P\), so the added displacements and flows are zero. Then for \(r\ge1\),
+\begin{align}
+ \sum_{i=m-r+1}^{m}(d_{i+r}-d_i)&\le0,\label{eq:cancel}\\*
+ |d_{i+r}-d_i|&\le\gamma(r-1)+3\epsilon/2
+                \quad (m-r+1\le i\le m).\label{eq:osc}
+\end{align}
+If \(S_r=\sum_{i=m-r+1}^m\Prob(f_{i+r}<f_i)\) and
+\(0\le\zeta_l\le Z(d_{l+2}-d_l+2\gamma)\), then for \(r\ge2\),
+\begin{equation}\label{eq:cutcost}
+ (r-1)S_r\le Z(2\gamma r^2+\epsilon)+\tau_m/2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum in \eqref{eq:cancel} is \(C_{m+r}+C_{m-r}-2C_m\), which is nonpositive. Write \(w_j=(d_j+d_{j+1})/2\), \(A=d_m\), and \(B=-d_{m+1}\). Maximality gives \(A,B\ge0\), and the one-step assumption gives \(A+B\le\epsilon\). Also \(w_{j+1}\ge w_j-\gamma\) and \(w_m=(A-B)/2\). For any \(t\ge1\), every sum of consecutive \(w_j\) starting at \(j=m+t\) is at most
+\[
+ C_m-\tfrac12(C_{m+t-1}+C_{m+t})
+ \le\tfrac12A-\tfrac12 t(A-B)+\gamma t(t-1)/2.
+\]
+The second inequality follows by summing \(w_{m+j}\ge w_m-\gamma j\) for \(0\le j<t\). If \(v=w_{m+t}>0\), take the sum up to the last positive term of \(v-\gamma j\). The trapezoid rule for the convex positive part gives a lower bound \(v^2/(2\gamma)+v/2\) for this sum. Thus
+\[
+ (v+\gamma/2)^2\le
+ \gamma[A+t(B-A)]+\gamma^2(t-1/2)^2.
+\]
+Set \(\sigma_B=\max\{(B-A)/2,\sqrt{\gamma B+\gamma^2/4}-\gamma/2\}\).
+At \(v=\gamma(t-1)+\sigma_B\) the left side minus the right side is affine in \(t\), nonnegative at \(t=1\), and has slope \(\gamma(2\sigma_B-B+A)\ge0\). Hence \(w_{m+t}\le\gamma(t-1)+\sigma_B\), also when \(w_{m+t}\le0\). By duality, \(-w_{m-t}\le\gamma(t-1)+\sigma_A\), with \(A,B\) interchanged.
+
+We have \(\sigma_A+\sigma_B\le\epsilon/2\). If both maxima select the linear terms, their sum is zero. If one selects a square-root term, use \(\sqrt{\gamma B+\gamma^2/4}-\gamma/2\le B\) or its symmetric form to bound the sum by \((A+B)/2\). If both select square-root terms, concavity gives the bound \(2\sqrt{\gamma\epsilon/2+\gamma^2/4}-\gamma\le\epsilon/2\), using \(\epsilon\ge4\gamma\).
+
+Write \(j=m+t\) and \(i=m+1-t'\), where \(t,t'\ge1\) and \(t+t'=r+1\). Since \(d_j\le w_j+\epsilon/2\) and \(-d_i\le-w_{i-1}+\epsilon/2\), the preceding bounds give \(d_j-d_i\le\gamma(r-1)+3\epsilon/2\). In the other direction, \(d_j\ge w_m-\gamma(t-1)-\epsilon/2\) by using \(w_{j-1}\), and dually \(-d_i\ge-w_m-\gamma(t'-1)-\epsilon/2\). This proves \eqref{eq:osc}.
+
+For \eqref{eq:cutcost}, sum \eqref{eq:longinv} over the pairs of span \(r\) crossing the cut. The coefficient of \(\tau_l\) is \(K_l=(r-|l-m|)_+\), and that of \(\xi_l\) is at most \(\min(K_l,K_{l+1})\). Set \(W_l=(r-|l+1/2-m|)_+\). Then \(W_l\ge\min(K_l,K_{l+1})\), and \(W_{l-1}+W_l\ge2K_l\) except at \(l=m\), where it is one less. Thus
+\[
+ (r-1)S_r\le\sum_l W_l\zeta_l+\tau_m/2.
+\]
+The weights \(W_l\) sum to \(r^2\) and are the average of the two systems formed by summing the indicators of \([m-j,m+j-1]\) for \(1\le j\le r\) and \(1\le j\le r-1\). For the system with endpoint \(s=r,r-1\), the sum of weighted \(d_{l+2}-d_l\) telescopes to
+\[
+ C_{m+s}+C_{m+s+1}+C_{m-s}+C_{m-s-1}
+       -2C_m-C_{m+1}-C_{m-1}
+ \le d_m-d_{m+1}\le\epsilon.
+\]
+With the assumed upper bound on \(\zeta_l\), this proves \eqref{eq:cutcost}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:finish}
+
+Suppose \(\delta(P)\le\beta+\eta\). Let \(C_m\) be a maximum cut and put
+\[
+ \gamma=\alpha/2,\qquad \epsilon=1-g_0,\qquad
+ A_0=1-\epsilon/(2m_0),\qquad Z=3.11.
+\]
+By Lemmas~\ref{lem:packing} and \ref{lem:ternary}, the displacement hypotheses of Lemma~\ref{lem:maxcut} hold. By duality take \(d_k=M\), so \(w_k=(d_k+d_{k+1})/2\ge A_0M\), using \(M>m_0\). Let \(t\) be the number of positive terms of \(A_0M-\gamma j\) for \(j=0,1,\ldots\). As \(w_{i+1}\ge w_i-\gamma\), the sum from \(w_k\) to \(w_{k+t-1}\) dominates the sum of these terms, which is at least \(A_0^2M^2/\alpha+A_0M/2\) by the trapezoid rule applied to the positive part. Since \(w_{k+t-1}>0\) and \(d_{k+t}-d_{k+t-1}\ge-\epsilon\), we have \(d_{k+t}>-\epsilon/2\). The identity
+\[
+ C_{k+t}=C_{k-1}+(d_k+d_{k+t})/2+\sum_{j=0}^{t-1}w_{k+j}
+\]
+and \(C_{k-1}\ge0\) therefore give
+\begin{equation}\label{eq:lowercut}
+ \frac{C_m}{M^2}-\frac{A_0}{M}\ge \frac{A_0^2}{\alpha}>137 .
+\end{equation}
+
+For an upper bound put \(q=Z\alpha\), \(b=Z\epsilon+p_0/18\). At the maximum cut the mean gap is at most one. If it is incomparable, \(H(p_0,9/10)>1\) implies \(t>9/10\). By \eqref{eq:geometric}, \(\tau_m\le p_0/9\); the bound also holds when the gap is comparable. Thus \eqref{eq:cutcost} gives
+\[
+ S_1\le p_0,\qquad
+ S_r\le\frac{qr^2+b}{r-1}=qr+q+\frac{q+b}{r-1}\qquad(r\ge2).
+\]
+For the tail, use Lemma~\ref{lem:mixed}. The \(r\) arguments \((d_{i+r}-d_i)/M\) have mean at most zero by \eqref{eq:cancel}, and absolute value at most \(\gamma r/M+s\) by \eqref{eq:osc}, where \(s=(3\epsilon/2-\gamma)/m_0>0\). The chord of the exponential on this symmetric interval gives
+\[
+ S_r\le r\,e^{-\kappa'r/M+(r\bmod2)J/m_0}
+       \cosh\bigl(L'(\gamma r/M+s)\bigr).
+\]
+
+Set \(R=\lfloor85M\rfloor\), \(u=(R+1/2)/M\), and \(u_\pm=85\pm1/(2m_0)\), so \(u_-\le u\le u_+\). Summing the short-span bound up to \(R\) gives
+\[
+ p_0+qR(R+1)/2+q(R-2)+(q+b)\mathcal H_{R-1},
+\]
+where \(\mathcal H_s=\sum_{j=1}^s1/j\). Substitute \(R=Mu-1/2\), use \(\mathcal H_{R-1}\le1+\log(u_+M)\), and divide by \(M^2\). The upper bound becomes
+\[
+ \frac{qu^2}{2}+\frac{qu_+}{M}
+ +\frac{p_0-(21/8)q+(q+b)[1+\log(u_+M)]}{M^2}.
+\]
+The factor \((1+\log(u_+M))/M^2\) is decreasing for \(M\ge m_0\), and \(1+\log(u_+m_0)<4.35\).
+
+To sum the tail, let
+\[
+ k_\pm=\kappa'\mp L'\gamma,\qquad a_\pm=e^{\pm L's},
+ \qquad c_0=(1+e^{J/m_0})/2,\qquad c_1=c_0-1.
+\]
+The parity factor is \(c_0-c_1(-1)^r\). For either rate \(k=k_\pm\), \(x e^{-kx}\) is decreasing and convex for \(x\ge u_-\), since \(ku_->2\). Integrating it over the intervals of length \(1/M\) centered at \(r/M\) for \(r>R\) gives
+\[
+ \frac{1}{M^2}\sum_{r>R}r e^{-kr/M}
+ \le e^{-ku}(u/k+1/k^2).
+\]
+The alternating tail without its factor \(c_1\) has absolute value at most \((R+1)e^{-k(R+1)/M}/M^2\). This is at most \(e^{-ku_-}(u_-+1/(2m_0))/m_0\): use \((R+1)/M=u+1/(2M)\) and the decreasing function \((x+1/(2m_0))e^{-kx}\) on \(x\ge u_-\).
+
+Define
+\[
+ G(u)=qu^2/2+(c_0/2)\sum_{\pm}a_\pm e^{-k_\pm u}(u/k_\pm+1/k_\pm^2).
+\]
+This is convex on \([u_-,u_+]\), as each tail term has second derivative with the sign of \(k_\pm u-1\). Combining the estimates and using \(qu_+>A_0\) and \(p_0>(21/8)q\) gives
+\begin{align*}
+ \frac{C_m}{M^2}-\frac{A_0}{M}
+ &\le \max\{G(u_-),G(u_+)\}+\frac{qu_+-A_0}{m_0}\\
+ &\quad+\frac{p_0-(21/8)q+4.35(q+b)}{m_0^2}\\
+ &\quad+\frac{c_1}{2m_0}\sum_\pm
+          a_\pm e^{-k_\pm u_-}\bigl(u_-+1/(2m_0)\bigr)
+ <137.
+\end{align*}
+The strict numerical inequality and \eqref{eq:lowercut} are certified by rational exponential bounds. This contradiction proves the theorem.
+
+\section{Verification of the numerical inequalities}\label{sec:verification}
+
+The accompanying \texttt{verify\_explicit\_bft\_bound.py} uses only the Python standard library. The following finite checks are used in the proof.
+
+\begin{itemize}
+ \item The constants in the packed-height slopes, the small-gap transforms, the lower bound \(M>m_0\), and the three-element estimates are checked by rational endpoint comparisons. Rational enclosures for \(\sqrt5\) are verified by squaring.
+ \item In Proposition~\ref{prop:onestep}, the program constructs the packed height and tests the displayed inequality on each of the \(3500\) intervals. It checks the two endpoints of the remaining convex estimate separately.
+ \item In Lemma~\ref{lem:ternary}, it constructs the grid thresholds \(t_j\) by the packed-height comparison and checks all \(71\,021\) cells. It excludes \(34\,532\) cells. Of the \(36\,489\) cells that remain, \(3\,356\) require the final outer-gap estimate.
+ \item In Lemma~\ref{lem:mixed} and Section~\ref{sec:finish}, the program uses lower and upper bounds on each required exponential. For \(0\le x<26\) write \(E_{24}(x)=\sum_{j=0}^{24}x^j/j!\). The bounds are
+ \[
+  E_{24}(x)\le e^x\le E_{24}(x)+\frac{x^{25}}{25!}\frac{1}{1-x/26}.
+ \]
+ They follow by comparing the positive tail terms to a geometric series. The bounds for negative arguments follow by reciprocation. The final comparisons are made in the correct direction using the two rational endpoints.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{ACPP}
+M.~Aires, S.~H.~Chan, I.~Pak, and G.~Panova,
+\emph{Breaking the infinite barrier in the \(1/3\)--\(2/3\) conjecture},
+\href{https://arxiv.org/abs/2609.30888v2}{arXiv:2609.30888v2} (2026).
+
+\bibitem{BFT}
+G.~R.~Brightwell, S.~Felsner, and W.~T.~Trotter,
+\emph{Balancing pairs and the cross product conjecture},
+Order \textbf{12} (1995), 327--349.
+\href{https://doi.org/10.1007/BF01110378}{doi:10.1007/BF01110378}.
+
+\bibitem{KS}
+J.~Kahn and M.~Saks,
+\emph{Balancing poset extensions},
+Order \textbf{1} (1984), 113--126.
+\newline\href{https://doi.org/10.1007/BF00565647}{doi:10.1007/BF00565647}.
+
+\bibitem{Shepp}
+L.~A.~Shepp,
+\emph{The XYZ conjecture and the FKG inequality},
+Ann. Probab. \textbf{10} (1982), 824--827.
+\href{https://doi.org/10.1214/aop/1176993791}{doi:10.1214/aop/1176993791}.
+\end{thebibliography}
+
+\end{document}
